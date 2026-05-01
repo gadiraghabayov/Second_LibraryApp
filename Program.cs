@@ -12,6 +12,27 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddControllers();
 
+///////////////////////////////////////////////////////////////////////////////
+
+builder.Services.AddScoped<IBookRepository, BookRepository>();  // This DI
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IPublisherRepository, PublisherRepository>();
+builder.Services.AddScoped<IBookCopyRepository, BookCopyRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ILoanRepository, LoanRepository>();
+builder.Services.AddScoped<IReservationRepository, ReservationRepository>();
+builder.Services.AddScoped<IFineRepository, FineRepository>();
+builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
+
+////////////////////////
+
+// Auto-Mapper DI
+
+builder.Services.AddAutoMapper(typeof(MappingProfiles));
+
+//////////////////////////////////////////////////////////////////////////////////
+
 // Только эти два — убираем AddOpenApi()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
