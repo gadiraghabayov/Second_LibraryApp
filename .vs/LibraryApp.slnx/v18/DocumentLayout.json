@@ -5,14 +5,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\libraryapp.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:libraryapp.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,23 +14,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "LibraryApp.http",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\LibraryApp.http",
-              "RelativeDocumentMoniker": "LibraryApp.http",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\LibraryApp.http",
-              "RelativeToolTip": "LibraryApp.http",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
-              "WhenOpened": "2026-04-23T09:46:48.959Z"
             },
             {
               "$type": "Document",
@@ -48,22 +28,10 @@
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "D:\\LibraryApp\\LibraryApp\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAAE0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-23T09:46:32.769Z",
+              "WhenOpened": "2026-05-01T11:58:04.474Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Data\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Data\\AppDbContext.cs",
-              "RelativeToolTip": "Data\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKEAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-23T05:04:50.483Z"
             }
           ]
         }

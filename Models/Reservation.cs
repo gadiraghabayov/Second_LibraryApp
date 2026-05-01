@@ -1,7 +1,7 @@
 ﻿using LibraryApp.Models.Enums;
 namespace LibraryApp.Models
 {
-    public class Reservation
+    public class Reservation // ронирование книги пользователем
     {
         public int Id { get; set; }
         public DateTime ReservedAt { get; set; } = DateTime.UtcNow;

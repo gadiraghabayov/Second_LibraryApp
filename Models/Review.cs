@@ -1,6 +1,6 @@
 ﻿namespace LibraryApp.Models
 {
-    public class Review
+    public class Review // отзыв пользователя на книгу
     {
         public int Id { get; set; }
         public int Rating { get; set; }

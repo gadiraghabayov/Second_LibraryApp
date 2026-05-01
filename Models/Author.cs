@@ -1,6 +1,6 @@
 ﻿namespace LibraryApp.Models
 {
-    public class Author
+    public class Author // Автор книги
     {
         public int Id { get; set; }
         public string FirstName { get; set; } = string.Empty;

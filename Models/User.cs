@@ -2,7 +2,7 @@
 
 namespace LibraryApp.Models
 {
-    public class User
+    public class User // пользователь библиотеки. Может быть обычным читателем, библиотекарем или администратором.
     {
         public int Id { get; set; }
         public string FirstName { get; set; } = string.Empty;

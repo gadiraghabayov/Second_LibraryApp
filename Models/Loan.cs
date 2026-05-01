@@ -2,7 +2,7 @@
 
 namespace LibraryApp.Models
 {
-    public class Loan
+    public class Loan // выдача книги пользователю. Содержит дату выдачи, срок возврата, статус.
     {
         public int Id { get; set; }
         public DateTime IssuedAt { get; set; } = DateTime.UtcNow; // Дата выдачи 

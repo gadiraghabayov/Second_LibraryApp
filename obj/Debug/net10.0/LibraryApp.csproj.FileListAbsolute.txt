@@ -159,3 +159,6 @@ D:\LibraryApp\LibraryApp\obj\Debug\net10.0\refint\LibraryApp.dll
 D:\LibraryApp\LibraryApp\obj\Debug\net10.0\LibraryApp.pdb
 D:\LibraryApp\LibraryApp\obj\Debug\net10.0\LibraryApp.genruntimeconfig.cache
 D:\LibraryApp\LibraryApp\obj\Debug\net10.0\ref\LibraryApp.dll
+D:\LibraryApp\LibraryApp\obj\Debug\net10.0\LibraryApp.sourcelink.json
+D:\LibraryApp\LibraryApp\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+D:\LibraryApp\LibraryApp\bin\Debug\net10.0\AutoMapper.dll

@@ -1,6 +1,6 @@
 ﻿namespace LibraryApp.Models
 {
-    public class Fine
+    public class Fine // штраф за просроченный возврат книги
     {
         public int Id { get; set; }
         public decimal Amount { get; set; }
@@ -15,8 +15,5 @@
         // * - 1 relationships
         public User User { get; set; } = null!;
         public Loan Loan { get; set; } = null!;
-
-
-
     }
 }

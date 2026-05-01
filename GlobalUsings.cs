@@ -8,4 +8,10 @@ global using LibraryApp.Data;
 global using LibraryApp.Configurations;
 global using LibraryApp.Services;
 global using Microsoft.EntityFrameworkCore.Metadata.Builders;
-
+global using LibraryApp.Repositories.Interfaces;
+global using LibraryApp.Repositories;
+global using LibraryApp.Controllers;
+global using Microsoft.AspNetCore.Mvc;
+global using LibraryApp.Helpers;
+global using LibraryApp.Dto;
+global using AutoMapper;
