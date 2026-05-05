@@ -1,10 +1,12 @@
 ﻿using System.Runtime.InteropServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin,Librarian")]
     public class LoanController : Controller
     {
         private readonly ILoanRepository _loanRepository;
@@ -18,6 +20,7 @@ namespace LibraryApp.Controllers
 
 
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<LoanDto>))]
         public IActionResult GetLoans()
         {
@@ -30,6 +33,7 @@ namespace LibraryApp.Controllers
         }
 
         [HttpGet("{loanId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(LoanDto))]
         [ProducesResponseType(404)]
         public IActionResult GetLoan(int loanId)
@@ -46,6 +50,7 @@ namespace LibraryApp.Controllers
         }
 
         [HttpGet("user/{userId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<LoanDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetLoansByUserId(int userId)
@@ -63,6 +68,7 @@ namespace LibraryApp.Controllers
         }
 
         [HttpGet("bookcopy/{bookcopyId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<LoanDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetLoansByBookCopyId(int bookcopyId)

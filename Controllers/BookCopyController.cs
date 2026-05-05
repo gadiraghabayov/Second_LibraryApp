@@ -1,7 +1,10 @@
-﻿namespace LibraryApp.Controllers
+﻿using Microsoft.AspNetCore.Authorization;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin,Librarian")]
     public class BookCopyController : Controller
     {
         private readonly IBookCopyRepository _bookCopyRepository;
@@ -14,6 +17,7 @@
         }
 
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<BookCopyDto>))]
         public IActionResult GetBookCopies()
         {
@@ -27,6 +31,7 @@
 
 
         [HttpGet("book/{bookId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<BookCopyDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetBookCopiesByBookId(int bookId)
@@ -43,6 +48,7 @@
         }
 
         [HttpGet("{bookCopyId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(BookCopyDto))]
         [ProducesResponseType(404)]
         public IActionResult GetBookCopy(int bookCopyId)

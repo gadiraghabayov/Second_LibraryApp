@@ -1,7 +1,10 @@
-﻿namespace LibraryApp.Controllers
+﻿using Microsoft.AspNetCore.Authorization;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ReviewController : Controller
     {
         private readonly IReviewRepository _reviewRepository;
@@ -14,6 +17,7 @@
         }
 
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ICollection<ReviewDto>))]
         public IActionResult GetReviews()
         {
@@ -26,6 +30,7 @@
         }
           
         [HttpGet("{reviewId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ReviewDto))]
         [ProducesResponseType(404)]
         public IActionResult GetReview(int reviewId) 
@@ -44,6 +49,7 @@
 
 
         [HttpGet("user/{userId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ICollection<ReviewDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetReviewByUserId(int userId)
@@ -61,6 +67,7 @@
 
 
         [HttpGet("book/{bookId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ICollection<ReviewDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetReviewsByBookId(int bookId)

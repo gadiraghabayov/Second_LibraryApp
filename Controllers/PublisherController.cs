@@ -1,7 +1,10 @@
-﻿namespace LibraryApp.Controllers
+﻿using Microsoft.AspNetCore.Authorization;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class PublisherController : Controller
     {
         private readonly IPublisherRepository _publisherRepository;
@@ -14,6 +17,7 @@
         }
          
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<PublisherDto>))]
         public IActionResult GetPublishers()
         {
@@ -28,9 +32,9 @@
 
 
         [HttpGet("{publisherId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(PublisherDto))]
         [ProducesResponseType(404)]
-
         public IActionResult GetPublisher(int publisherId)
         {
             if(!_publisherRepository.PublisherExists(publisherId))
@@ -46,6 +50,7 @@
 
 
         [HttpGet("name/{name}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(PublisherDto))]
         [ProducesResponseType(404)]
         public IActionResult GetPublisherByName(string name)

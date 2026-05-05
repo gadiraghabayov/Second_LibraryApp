@@ -1,7 +1,10 @@
-﻿namespace LibraryApp.Controllers
+﻿using Microsoft.AspNetCore.Authorization;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class UserController : Controller
     {
         private readonly IUserRepository _userRepository;

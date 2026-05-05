@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class BookController : Controller
     {
         private readonly IBookRepository _bookRepository;
@@ -15,7 +17,9 @@ namespace LibraryApp.Controllers
         }
 
 
+        
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<BookDto>))]
         public IActionResult GetBooks()
         {
@@ -29,6 +33,7 @@ namespace LibraryApp.Controllers
 
 
         [HttpGet("{bookId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(BookDto))]
         [ProducesResponseType(404)]
         public IActionResult GetBook(int bookId)
@@ -46,6 +51,7 @@ namespace LibraryApp.Controllers
 
 
         [HttpGet("{bookId}/authors")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<AuthorDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetAuthorsByBookId(int bookId)
@@ -62,6 +68,7 @@ namespace LibraryApp.Controllers
         }
 
         [HttpGet("{bookId}/categories")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<CategoryDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetCategoriesByBookId(int bookId)

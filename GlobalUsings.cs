@@ -15,3 +15,10 @@ global using Microsoft.AspNetCore.Mvc;
 global using LibraryApp.Helpers;
 global using LibraryApp.Dto;
 global using AutoMapper;
+global using LibraryApp.Services.Interfaces;
+
+global using Microsoft.IdentityModel.Tokens;
+global using System.IdentityModel.Tokens.Jwt;
+global using System.Security.Claims;
+global using System.Text;
+

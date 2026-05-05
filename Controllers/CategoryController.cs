@@ -1,7 +1,10 @@
-﻿namespace LibraryApp.Controllers
+﻿using Microsoft.AspNetCore.Authorization;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
         private readonly ICategoryRepository _categoriesRepository;
@@ -14,6 +17,7 @@
         }
 
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<CategoryDto>))]
         public IActionResult GetCategories()
         {
@@ -27,6 +31,7 @@
         }
 
         [HttpGet("{categoryId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(CategoryDto))]
         [ProducesResponseType(404)]
         public IActionResult GetCategory(int categoryId)

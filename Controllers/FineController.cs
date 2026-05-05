@@ -1,7 +1,10 @@
-﻿namespace LibraryApp.Controllers
+﻿using Microsoft.AspNetCore.Authorization;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin,Librarian")]
     public class FineController : Controller
     {
         private readonly IFineRepository _fineRepository;
@@ -14,6 +17,7 @@
         }
 
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ICollection<FineDto>))]
         public IActionResult GetFines()
         {
@@ -27,6 +31,7 @@
 
 
         [HttpGet("{fineId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(FineDto))]
         [ProducesResponseType(404)]
         public IActionResult GetFine( int fineId)
@@ -43,6 +48,7 @@
         }
 
         [HttpGet("user/{userId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ICollection<FineDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetFinesByUserId( int userId)
@@ -59,6 +65,7 @@
         }
 
         [HttpGet("loan/{loanId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(ICollection<FineDto>))]
         [ProducesResponseType(404)]
         public IActionResult GetFinesByLoanId( int loanId)

@@ -1,9 +1,11 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "Admin")]
     public class AuthorController : Controller
     {
         private readonly IAuthorRepository _authorRepository;
@@ -14,7 +16,10 @@ namespace LibraryApp.Controllers
             _mapper = mapper;
         }
 
+
+        
         [HttpGet]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<AuthorDto>))]
         public IActionResult GetAuthors()
         {
@@ -26,7 +31,10 @@ namespace LibraryApp.Controllers
             return Ok(authors);
         }
 
+
+        
         [HttpGet("{authorId}")]
+        [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(AuthorDto))]
         [ProducesResponseType(404)]
         public IActionResult GetAuthor(int authorId)
