@@ -1,19 +1,23 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using LibraryApp.Api.Hubs;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.SignalR;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Librarian")]
-    public class FineController : Controller
+    [Authorize( Roles = "Admin, Librarian, User" )]
+    public class FineController : ControllerBase
     {
         private readonly IFineRepository _fineRepository;
         private readonly IMapper _mapper;
+        private readonly IHubContext<NotificationHub> _hubContext;
 
-        public FineController(IFineRepository fineRepository, IMapper mapper)
+        public FineController(IFineRepository fineRepository, IMapper mapper, IHubContext<NotificationHub> hubContext)
         {
             _fineRepository = fineRepository;
             _mapper = mapper;
+            _hubContext = hubContext;
         }
 
         [HttpGet]
@@ -85,7 +89,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(201, Type = typeof(FineDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public IActionResult CreateFine([FromBody] CreateFineDto fineCreate)
+        public async Task<IActionResult> CreateFine([FromBody] CreateFineDto fineCreate)
         {
             if ( fineCreate == null )
                 return BadRequest(ModelState);
@@ -93,13 +97,21 @@ namespace LibraryApp.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (userId == null)
+                return Unauthorized();
+
             Fine fine = _mapper.Map<Fine>(fineCreate);
+            fine.UserId = int.Parse(userId);
 
             if (!_fineRepository.CreateFine(fine))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
             }
+
+            await _hubContext.Clients.All.SendAsync("ReceiveNotification", $"New fine created for User ID: {fine.UserId}, Amount: {fine.Amount:C}");
 
             return StatusCode(201, _mapper.Map<FineDto>(fine));
         }

@@ -12,7 +12,7 @@ namespace LibraryApp.Dto
         public int PublisherId { get; set; }
     }
 
-    public class CreateBookDto
+    public class CreateBookDto 
     {
         [Required]
         [MaxLength(200)]

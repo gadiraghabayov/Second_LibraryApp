@@ -17,13 +17,16 @@
         {
             return _appDbContext.Users.FirstOrDefault(u => u.Id == userId)!;
         }
-
+         
         public User GetUserByEmail(string email)
         {
             return _appDbContext.Users.FirstOrDefault(u => u.Email == email)!;
         }
-
-       public bool UserExists( int userId)
+        public User GetUserByRefreshToken(string refreshToken)
+        {
+            return _appDbContext.Users.FirstOrDefault(u => u.RefreshToken == refreshToken)!;
+        }
+        public bool UserExists( int userId)
         {
             return _appDbContext.Users.Any( u => u.Id == userId);
         }

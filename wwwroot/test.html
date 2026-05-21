@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Notifications</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
+</head>
+<body>
+    <h2>Live Notifications</h2>
+    <ul id="list"></ul>
+
+    <script>
+        // @ts-nocheck
+
+        // Вставляем токен из Swagger после логина
+const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjgiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJ1c2VyQGV4YW1wbGUuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiVXNlciIsImV4cCI6MTc3OTk0MjExOCwiaXNzIjoiTGlicmFyeUFwcCIsImF1ZCI6IkxpYnJhcnlBcHAifQ.H9gDMkNcI1gid7qwHxUmgsfOYcf-8fx3U6EWgpjbHpg";
+
+        const connection = new signalR.HubConnectionBuilder()
+            // Передаём токен через URL
+            .withUrl("http://localhost:5059/hubs/notifications?access_token=" + token)
+            .build();
+
+        connection.on("ReceiveNotification", message => {
+            const li = document.createElement("li");
+            li.textContent = message;
+            document.getElementById("list").appendChild(li);
+        });
+
+        connection.start()
+            .then(() => console.log("Connected to Hub!"))
+            .catch(err => console.error(err));
+    </script>
+</body>
+</html>

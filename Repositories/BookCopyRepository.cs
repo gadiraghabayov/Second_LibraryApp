@@ -49,6 +49,13 @@
             _appDbContext.BookCopies.Remove(bookCopy);
             return Save();
         }
+         
+        public bool UpdateBookCopyStatus(int bookCopyId, CopyStatus status)
+        {
+            var bookCopy = _appDbContext.BookCopies.Find(bookCopyId);
+            bookCopy.Status = status;
+            return Save(); 
+        }
 
         public bool Save()
         {

@@ -1,8 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using LibraryApp.Services.Interfaces;
-using Microsoft.IdentityModel.Tokens;
+﻿using System.Security.Cryptography;
 
 namespace LibraryApp.Services
 {
@@ -11,17 +7,17 @@ namespace LibraryApp.Services
         private readonly IConfiguration _configuration;
 
         public TokenService(IConfiguration configuration)
-        {
+        { 
             _configuration = configuration;
         }
 
         public string GenerateToken(User user)
         {
             // читаем настройки из appsettings.json
-            string secretKey = _configuration["JwtSettings:SecretKey"];
-            string issuer = _configuration["JwtSettings:Issuer"];
-            string audience = _configuration["JwtSettings:Audience"];
-            int expirationDays = int.Parse(_configuration["JwtSettings:ExpirationDays"]);
+            string secretKey = _configuration["JwtSettings:SecretKey"]!;
+            string issuer = _configuration["JwtSettings:Issuer"]!;
+            string audience = _configuration["JwtSettings:Audience"]!;
+            int expirationDays = int.Parse(_configuration["JwtSettings:ExpirationDays"]!);
 
 
             List<Claim> claims = new List<Claim>
@@ -39,7 +35,7 @@ namespace LibraryApp.Services
             JwtSecurityToken token = new JwtSecurityToken(
                 issuer: issuer,
                 audience: audience, 
-                claims: claims,
+                claims: claims, 
                 expires: DateTime.UtcNow.AddDays(expirationDays),
                 signingCredentials: credentials
             );
@@ -47,5 +43,18 @@ namespace LibraryApp.Services
             // преобразуем объект токена в строку eyJhbGci...
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+
+
+        public string GenerateRefreshToken()
+        {
+            // генерируем случайный массив байтов
+            byte[] randomBytes = new byte[64];
+
+            using RandomNumberGenerator rng = RandomNumberGenerator.Create();
+            rng.GetBytes(randomBytes);
+
+            // преобразуем в строку Base64
+            return Convert.ToBase64String(randomBytes);
+        }
     }
-}
+} 

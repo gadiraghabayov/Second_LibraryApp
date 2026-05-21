@@ -5,6 +5,7 @@
         ICollection<User> GetUsers();
         User GetUser(int userId);
         User GetUserByEmail(string email);
+        User GetUserByRefreshToken(string refreshToken);
         bool UserExists(int userId);
         bool UserExistsByEmail(string email);
         bool CreateUser(User user);

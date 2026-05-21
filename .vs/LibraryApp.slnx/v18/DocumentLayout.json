@@ -3,54 +3,38 @@
   "WorkspaceRootPath": "D:\\LibraryApp\\LibraryApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\finecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\finecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\wwwroot\\test.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:wwwroot\\test.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\reviewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\reviewcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\finecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\finecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\reservationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\reservationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\loancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\loancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\loancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\loancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\hubs\\notificationhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:hubs\\notificationhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\publishercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\publishercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\categorycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\bookcopycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\bookcopycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|d:\\libraryapp\\libraryapp\\controllers\\authorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{770D0527-6911-DDD7-D7CC-BB1BE06A963C}|LibraryApp.csproj|solutionrelative:controllers\\authorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\services\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:services\\tokenservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
     {
-      "Orientation": 0,
+      "Orientation": 1,
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "DockedHeight": 202,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -58,132 +42,79 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ReviewController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\ReviewController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ReviewController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\ReviewController.cs",
-              "RelativeToolTip": "Controllers\\ReviewController.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAgwEUAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:40:31.47Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ReservationController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\ReservationController.cs",
-              "RelativeDocumentMoniker": "Controllers\\ReservationController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\ReservationController.cs",
-              "RelativeToolTip": "Controllers\\ReservationController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:40:18.313Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "FineController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\FineController.cs",
-              "RelativeDocumentMoniker": "Controllers\\FineController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\FineController.cs",
-              "RelativeToolTip": "Controllers\\FineController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBMAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:36:48.286Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "LoanController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\LoanController.cs",
-              "RelativeDocumentMoniker": "Controllers\\LoanController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\LoanController.cs",
-              "RelativeToolTip": "Controllers\\LoanController.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAowEYAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:35:25.022Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\UserController.cs",
-              "RelativeToolTip": "Controllers\\UserController.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAAwAYAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:34:56.372Z",
+              "Title": "test.html",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\wwwroot\\test.html",
+              "RelativeDocumentMoniker": "wwwroot\\test.html",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\wwwroot\\test.html*",
+              "RelativeToolTip": "wwwroot\\test.html*",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAA4AAADiAQAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-05-21T04:14:45.206Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "PublisherController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\PublisherController.cs",
-              "RelativeDocumentMoniker": "Controllers\\PublisherController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\PublisherController.cs",
-              "RelativeToolTip": "Controllers\\PublisherController.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAgwDQAAAAYAAAAAAAAAA==",
+              "Title": "TokenService.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Services\\TokenService.cs",
+              "RelativeDocumentMoniker": "Services\\TokenService.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Services\\TokenService.cs",
+              "RelativeToolTip": "Services\\TokenService.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAwB0AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:34:02.094Z",
+              "WhenOpened": "2026-05-20T07:33:09.13Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LoanController.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\LoanController.cs",
+              "RelativeDocumentMoniker": "Controllers\\LoanController.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\LoanController.cs*",
+              "RelativeToolTip": "Controllers\\LoanController.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-20T07:11:41.129Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "CategoryController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\CategoryController.cs",
-              "RelativeDocumentMoniker": "Controllers\\CategoryController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\CategoryController.cs",
-              "RelativeToolTip": "Controllers\\CategoryController.cs",
-              "ViewState": "AgIAACQAAAAAAAAAAAAYwCEAAAAYAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "FineController.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\FineController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FineController.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\FineController.cs*",
+              "RelativeToolTip": "Controllers\\FineController.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:33:09.826Z",
+              "WhenOpened": "2026-05-20T07:11:26.714Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "BookCopyController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\BookCopyController.cs",
-              "RelativeDocumentMoniker": "Controllers\\BookCopyController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\BookCopyController.cs",
-              "RelativeToolTip": "Controllers\\BookCopyController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAYAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "NotificationHub.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Hubs\\NotificationHub.cs",
+              "RelativeDocumentMoniker": "Hubs\\NotificationHub.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Hubs\\NotificationHub.cs",
+              "RelativeToolTip": "Hubs\\NotificationHub.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:30:43.59Z",
+              "WhenOpened": "2026-05-19T06:44:35.468Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "AuthorController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\AuthorController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthorController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\AuthorController.cs",
-              "RelativeToolTip": "Controllers\\AuthorController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAYAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAFMAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:28:52.13Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "BookController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\BookController.cs",
-              "RelativeDocumentMoniker": "Controllers\\BookController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\BookController.cs",
-              "RelativeToolTip": "Controllers\\BookController.cs",
-              "ViewState": "AgIAAEAAAAAAAAAAAAAkwEYAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-05T07:27:57.929Z",
+              "WhenOpened": "2026-05-17T17:33:08.947Z",
               "EditorCaption": ""
             }
           ]

@@ -52,7 +52,7 @@ namespace LibraryApp.Controllers
 
 
         [HttpPost]
-        [ProducesResponseType(201, Type = typeof(Author))]
+        [ProducesResponseType(201, Type = typeof(AuthorDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
         public IActionResult CreateAuthor([FromBody] CreateAuthorDto authorCreate)

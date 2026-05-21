@@ -1,6 +1,4 @@
-﻿using LibraryApp.Models.Enums;
-
-namespace LibraryApp.Models
+﻿namespace LibraryApp.Models
 {
     public class User // пользователь библиотеки. Может быть обычным читателем, библиотекарем или администратором.
     {
@@ -11,6 +9,10 @@ namespace LibraryApp.Models
         public string PasswordHash { get; set; } = string.Empty;
         public UserRole Role  { get; set; } = UserRole.User;
         public decimal Balance { get; set; } = 0m;
+
+        // Refresh Token
+        public string? RefreshToken { get; set; }
+        public DateTime? RefreshTokenExpiry { get; set; }
 
         // Navigations
 

@@ -1,6 +1,4 @@
-﻿using static LibraryApp.Dto.AuthDto;
-
-namespace LibraryApp.Controllers
+﻿namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -9,7 +7,7 @@ namespace LibraryApp.Controllers
         private readonly IUserRepository _userRepository;
         private readonly ITokenService _tokenService;
         private readonly IMapper _mapper;
-
+         
         public AuthController(IUserRepository userRepository, ITokenService tokenService, IMapper mapper)
         {
             _userRepository = userRepository;
@@ -21,6 +19,7 @@ namespace LibraryApp.Controllers
         [HttpPost("register")]
         [ProducesResponseType(201, Type = typeof(AuthResponseDto))]
         [ProducesResponseType(400)]
+        [ProducesResponseType(422)]
         [ProducesResponseType(500)]
         public IActionResult Register([FromBody] CreateUserDto registerDto)
         {
@@ -49,15 +48,22 @@ namespace LibraryApp.Controllers
                 return StatusCode(500, ModelState);
             }
 
-            // генерируем токен и возвращаем клиенту
+            // генерируем оба токена
             string token = _tokenService.GenerateToken(user);
+            string refreshToken = _tokenService.GenerateRefreshToken();
+
+            // сохраняем Refresh токен в БД
+            user.RefreshToken = refreshToken;
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
+            _userRepository.UpdateUser(user);
 
             return StatusCode(201, new AuthResponseDto
             {
                 Token = token,
+                RefreshToken = refreshToken,
                 Email = user.Email,
                 Role = user.Role.ToString()
-            });
+            }); 
         }
 
         // POST /api/auth/login
@@ -85,12 +91,59 @@ namespace LibraryApp.Controllers
             if (!isPasswordValid) 
                 return Unauthorized("Invalid email or password");
 
-            // генерируем токен и возвращаем клиенту
+            // генерируем оба токена
             string token = _tokenService.GenerateToken(user);
+            string refreshToken = _tokenService.GenerateRefreshToken();
+
+            // сохраняем Refresh токен в БД
+            user.RefreshToken = refreshToken;
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
+            _userRepository.UpdateUser(user);
 
             return Ok(new AuthResponseDto
             {
                 Token = token,
+                RefreshToken = refreshToken, 
+                Email = user.Email,
+                Role = user.Role.ToString()
+            });
+        }
+
+
+
+        // POST /api/auth/refresh
+        [HttpPost("refresh")]
+        [ProducesResponseType(200, Type = typeof(AuthResponseDto))]
+        [ProducesResponseType(400)]
+        [ProducesResponseType(401)]
+        public IActionResult Refresh([FromBody] RefreshTokenDto refreshDto)
+        {
+            if (refreshDto == null)
+                return BadRequest(ModelState); 
+
+            // ищем пользователя по Refresh токену
+            User user = _userRepository.GetUserByRefreshToken(refreshDto.RefreshToken);
+
+            if (user == null)
+                return Unauthorized("Invalid refresh token");
+
+            // проверяем не истёк ли Refresh токен
+            if (user.RefreshTokenExpiry < DateTime.UtcNow)
+                return Unauthorized("Refresh token expired");
+
+            // генерируем новые токены
+            string newToken = _tokenService.GenerateToken(user);
+            string newRefreshToken = _tokenService.GenerateRefreshToken();
+
+            // сохраняем новый Refresh токен в БД
+            user.RefreshToken = newRefreshToken;
+            user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
+            _userRepository.UpdateUser(user);
+
+            return Ok(new AuthResponseDto
+            {
+                Token = newToken,
+                RefreshToken = newRefreshToken,
                 Email = user.Email,
                 Role = user.Role.ToString()
             });

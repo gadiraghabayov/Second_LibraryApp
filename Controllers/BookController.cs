@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using LibraryApp.Api.Dto;
+using LibraryApp.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApp.Controllers
@@ -7,13 +9,16 @@ namespace LibraryApp.Controllers
     [ApiController]
     [Authorize(Roles = "Admin")]
     public class BookController : Controller
+
     {
         private readonly IBookRepository _bookRepository;
         private readonly IMapper _mapper;
-        public BookController(IBookRepository bookRepository, IMapper mapper)
+        private readonly ICacheService _cacheService;
+        public BookController(IBookRepository bookRepository, IMapper mapper, ICacheService cacheService)
         {
             _bookRepository = bookRepository;
             _mapper = mapper;
+            _cacheService = cacheService;
         }
 
 
@@ -21,12 +26,20 @@ namespace LibraryApp.Controllers
         [HttpGet]
         [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(IEnumerable<BookDto>))]
-        public IActionResult GetBooks()
+        public async Task<IActionResult> GetBooks()
         {
+            ICollection<BookDto>? cached = await _cacheService.GetAsync<ICollection<BookDto>>("books_all");
+
+            if(cached != null)
+                return Ok(cached);
+
+
             ICollection<BookDto> books = _mapper.Map<ICollection<BookDto>>(_bookRepository.GetBooks());
 
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            await _cacheService.SetAsync("books_all", books,TimeSpan.FromMinutes(5));
 
             return Ok(books);
         }
@@ -36,18 +49,42 @@ namespace LibraryApp.Controllers
         [AllowAnonymous]
         [ProducesResponseType(200, Type = typeof(BookDto))]
         [ProducesResponseType(404)]
-        public IActionResult GetBook(int bookId)
+        public async Task<IActionResult> GetBook(int bookId)
         {
             if (!_bookRepository.BookExists(bookId))
                 return NotFound();
+
+            var cached = await _cacheService.GetAsync<BookDto>($"book_{bookId}");
+            
+            if (cached != null)
+                return Ok(cached);
 
             BookDto? book = _mapper.Map<BookDto>(_bookRepository.GetBook(bookId));
 
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
+            await _cacheService.SetAsync($"book_{bookId}", book, TimeSpan.FromMinutes(5));
+
             return Ok(book);
         }
+
+
+        [HttpGet("{bookId}/stats")]
+        [AllowAnonymous]
+        [ProducesResponseType(200, Type = typeof(BookStatsDto))]
+        [ProducesResponseType(404)]
+        public IActionResult GetBookStats(int bookId)
+        {
+            if (!_bookRepository.BookExists(bookId))
+                return NotFound();
+
+            BookStatsDto stats = _bookRepository.GetBookStats(bookId);
+
+            return Ok(stats);
+        }
+
+
 
 
         [HttpGet("{bookId}/authors")]
@@ -90,7 +127,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(201, Type = typeof(BookDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public IActionResult CreateBook([FromBody] CreateBookDto bookCreate)
+        public async Task<IActionResult> CreateBook([FromBody] CreateBookDto bookCreate)
         {
             if( bookCreate == null)
                 return BadRequest(ModelState);
@@ -124,6 +161,7 @@ namespace LibraryApp.Controllers
                 return StatusCode(500, ModelState);
             }
 
+            await _cacheService.RemoveAsync("books_all"); 
             return StatusCode(201, _mapper.Map<BookDto>(book));
         }
 
@@ -132,7 +170,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult UpdateBook(int bookId, [FromBody] UpdateBookDto bookUpdate)
+        public async Task<IActionResult> UpdateBook(int bookId, [FromBody] UpdateBookDto bookUpdate)
         {
             if (bookUpdate == null)
                 return BadRequest(ModelState);
@@ -175,6 +213,10 @@ namespace LibraryApp.Controllers
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
             }
+
+            await _cacheService.RemoveAsync($"book_{bookId}");
+            await _cacheService.RemoveAsync("books_all");
+
             return NoContent();
         }
 
@@ -182,7 +224,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeleteBook(int bookId)
+        public async  Task<IActionResult> DeleteBook(int bookId)
         {
             if (!_bookRepository.BookExists(bookId))
                 return NotFound();
@@ -194,6 +236,9 @@ namespace LibraryApp.Controllers
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
             }
+
+            await _cacheService.RemoveAsync($"book_{bookId}");
+            await _cacheService.RemoveAsync("books_all");
 
             return NoContent();
         }

@@ -1,21 +1,27 @@
 ﻿using System.Runtime.InteropServices;
+using LibraryApp.Api.Hubs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.SignalR;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin,Librarian")]
+    [Authorize(Roles = "Admin,Librarian, User")]
     public class LoanController : Controller
     {
         private readonly ILoanRepository _loanRepository;
+        private readonly ILoanService _loanService;
         private readonly IMapper _mapper;
+        private readonly IHubContext<NotificationHub> _hubContext;      
 
-        public LoanController(ILoanRepository loanRepository, IMapper mapper)
+        public LoanController(ILoanRepository loanRepository,ILoanService loanService, IMapper mapper, IHubContext<NotificationHub> hubContext)
         {
             _loanRepository = loanRepository;
+            _loanService = loanService;
             _mapper = mapper;
+            _hubContext = hubContext;
         }
 
 
@@ -89,7 +95,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(201, Type = typeof(LoanDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public IActionResult CreateLoan([FromBody] CreateLoanDto loanCreate)
+        public async Task<IActionResult> CreateLoan([FromBody] CreateLoanDto loanCreate)
         {
             if (loanCreate == null)
                 return BadRequest(ModelState);
@@ -97,14 +103,43 @@ namespace LibraryApp.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            Loan loan = _mapper.Map<Loan>(loanCreate);
+            string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (!_loanRepository.CreateLoan(loan))
+            if (userId == null)
+                return Unauthorized(); 
+
+            Loan loan = _mapper.Map<Loan>(loanCreate);
+            loan.UserId = int.Parse(userId);
+
+            if (!_loanService.CreateLoan(loan))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
             }
+
+            await _hubContext.Clients.All.SendAsync("ReceiveNotification", $"New loan created for user {loan.UserId} and book copy {loan.BookCopyId}");
+
             return StatusCode(201, _mapper.Map<LoanDto>(loan));
+        }
+
+        [HttpPut("{loanId}/return")]
+        [ProducesResponseType(204)]
+        [ProducesResponseType(404)]
+        [ProducesResponseType(500)]
+        public IActionResult ReturnLoan(int loanId)
+        {
+            if (!_loanRepository.LoanExists(loanId))
+                return NotFound();
+
+            Loan loan = _loanRepository.GetLoan(loanId);
+
+            if (!_loanService.ReturnLoan(loan))
+            {
+                ModelState.AddModelError("", "Something went wrong while saving");
+                return StatusCode(500, ModelState);
+            }
+
+            return NoContent();
         }
 
         [HttpPut("{loanId}")]
@@ -139,7 +174,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeleteLoan(int loanId)
+        public IActionResult DeleteLoan(int loanId) 
         {
             if (!_loanRepository.LoanExists(loanId))
                 return NotFound();

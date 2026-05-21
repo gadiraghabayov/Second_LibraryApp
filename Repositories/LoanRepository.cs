@@ -44,6 +44,7 @@
 
         public bool CreateLoan(Loan loan)
         {
+
             _appDbContext.Loans.Add(loan);
             return Save();
         }

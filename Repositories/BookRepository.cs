@@ -1,4 +1,8 @@
-﻿ namespace LibraryApp.Repositories
+﻿using System.Data.Common;
+using LibraryApp.Api.Dto;
+using Dapper;
+
+namespace LibraryApp.Repositories
 {
     public class BookRepository : IBookRepository
     {
@@ -16,6 +20,27 @@
         public Book GetBook(int bookId)
         {
             return _appDbContext.Books.FirstOrDefault(b => b.Id == bookId)!;
+        }
+
+
+        public BookStatsDto GetBookStats(int bookId)
+        {
+            DbConnection connection = _appDbContext.Database.GetDbConnection();
+
+            string sql = @"
+        SELECT 
+            b.Title,
+            COUNT(l.Id) AS TotalLoans,
+            AVG(CAST(r.Rating AS FLOAT)) AS AverageRating
+        FROM Books b
+        LEFT JOIN BookCopies bc ON bc.BookId = b.Id
+        LEFT JOIN Loans l ON l.BookCopyId = bc.Id
+        LEFT JOIN Reviews r ON r.BookId = b.Id
+        WHERE b.Id = @BookId
+        GROUP BY b.Title";
+
+            return connection.QueryFirstOrDefault<BookStatsDto>(
+                sql, new { BookId = bookId }) ?? new BookStatsDto();
         }
 
         public ICollection<Author> GetAuthorsByBookId(int bookId)
