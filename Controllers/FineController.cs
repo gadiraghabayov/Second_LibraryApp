@@ -1,4 +1,5 @@
 ﻿using LibraryApp.Api.Hubs;
+using LibraryApp.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
@@ -12,12 +13,16 @@ namespace LibraryApp.Controllers
         private readonly IFineRepository _fineRepository;
         private readonly IMapper _mapper;
         private readonly IHubContext<NotificationHub> _hubContext;
+        private readonly ICacheService _cacheService;
+        private readonly ILogger<FineController> _logger;
 
-        public FineController(IFineRepository fineRepository, IMapper mapper, IHubContext<NotificationHub> hubContext)
+        public FineController(IFineRepository fineRepository, IMapper mapper, IHubContext<NotificationHub> hubContext, ICacheService cacheService, ILogger<FineController> logger   )
         {
             _fineRepository = fineRepository;
             _mapper = mapper;
             _hubContext = hubContext;
+            _cacheService = cacheService;
+            _logger = logger;
         }
 
         [HttpGet]
@@ -111,7 +116,24 @@ namespace LibraryApp.Controllers
                 return StatusCode(500, ModelState);
             }
 
-            await _hubContext.Clients.All.SendAsync("ReceiveNotification", $"New fine created for User ID: {fine.UserId}, Amount: {fine.Amount:C}");
+
+            try
+            {
+                await _hubContext.Clients.All
+               .SendAsync("ReceiveNotification", $"New fine created for User ID: {fine.UserId}, Amount: {fine.Amount:C}");
+
+
+                string? connectionId = await NotificationHub.GetConnectionId(_cacheService, userId);
+                if (connectionId != null)
+                    await _hubContext.Clients.Client(connectionId)
+                        .SendAsync("ReceiveNotification", $"You have a new fine of {fine.Amount:C} for Loan ID: {fine.LoanId}");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to send fine notification for Fine ID: {FineId}", fine.Id);
+            }
+
+
 
             return StatusCode(201, _mapper.Map<FineDto>(fine));
         }
@@ -149,7 +171,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeleteFine(int fineId)
+        public IActionResult DeleteFine(int fineId) 
         {
             if (!_fineRepository.FineExists(fineId))
                 return NotFound();

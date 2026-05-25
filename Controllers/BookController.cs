@@ -31,7 +31,7 @@ namespace LibraryApp.Controllers
             ICollection<BookDto>? cached = await _cacheService.GetAsync<ICollection<BookDto>>("books_all");
 
             if(cached != null)
-                return Ok(cached);
+                return Ok(cached); 
 
 
             ICollection<BookDto> books = _mapper.Map<ICollection<BookDto>>(_bookRepository.GetBooks());

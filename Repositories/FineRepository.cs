@@ -59,7 +59,7 @@
             return Save();
         }
 
-        public bool Save()
+        public bool Save() 
         {
             return _appDbContext.SaveChanges() > 0;
         }

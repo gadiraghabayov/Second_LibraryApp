@@ -168,4 +168,4 @@ app.MapControllers();
 app.MapHub<NotificationHub>("/hubs/notifications");
 
 
-app.Run();
+app.Run(); 

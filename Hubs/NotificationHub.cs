@@ -1,19 +1,24 @@
 ﻿using System.Collections.Concurrent;
 using Microsoft.AspNetCore.SignalR;
 using System.Security.Claims;
+using LibraryApp.Api.Services.Interfaces;
 
 namespace LibraryApp.Api.Hubs
 {
     public class NotificationHub : Hub  
     {
-        private static readonly ConcurrentDictionary<string, string> _connectedUsers = new();
+        private readonly ICacheService _cacheService;
 
+        public NotificationHub(ICacheService cacheService)
+        {
+            _cacheService = cacheService;
+        }
         public override async Task OnConnectedAsync()
         {
             string? userId = Context.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (userId != null)
-                _connectedUsers[userId] = Context.ConnectionId;
+                await _cacheService.SetAsync($"connection_{userId}", Context.ConnectionId, TimeSpan.FromHours(24));
 
             await base.OnConnectedAsync();
         }
@@ -23,7 +28,7 @@ namespace LibraryApp.Api.Hubs
             string? userId = Context.User?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (userId != null)
-                _connectedUsers.TryRemove(userId, out _);
+                await _cacheService.RemoveAsync($"connection_{userId}");
 
             await base.OnDisconnectedAsync(exception);
         }
@@ -32,5 +37,10 @@ namespace LibraryApp.Api.Hubs
         {
             await Clients.All.SendAsync("ReceiveNotification", message);
         }
-    }
+         
+        public static async Task<string?> GetConnectionId(ICacheService cacheService, string userId)
+        {
+            return await cacheService.GetAsync<string>($"connection_{userId}");
+        }
+    } 
 }

@@ -1,5 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 using LibraryApp.Api.Hubs;
+using LibraryApp.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.SignalR;
@@ -9,19 +10,25 @@ namespace LibraryApp.Controllers
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles = "Admin,Librarian, User")]
-    public class LoanController : Controller
+    public class LoanController : ControllerBase 
     {
         private readonly ILoanRepository _loanRepository;
         private readonly ILoanService _loanService;
         private readonly IMapper _mapper;
         private readonly IHubContext<NotificationHub> _hubContext;      
+        private readonly ICacheService _cacheService;
+        private readonly ILogger<LoanController> _logger;
 
-        public LoanController(ILoanRepository loanRepository,ILoanService loanService, IMapper mapper, IHubContext<NotificationHub> hubContext)
+
+
+        public LoanController(ILoanRepository loanRepository,ILoanService loanService, IMapper mapper, IHubContext<NotificationHub> hubContext, ICacheService cacheService, ILogger<LoanController> logger)
         {
             _loanRepository = loanRepository;
             _loanService = loanService;
             _mapper = mapper;
             _hubContext = hubContext;
+            _cacheService = cacheService;
+            _logger = logger;
         }
 
 
@@ -117,7 +124,26 @@ namespace LibraryApp.Controllers
                 return StatusCode(500, ModelState);
             }
 
-            await _hubContext.Clients.All.SendAsync("ReceiveNotification", $"New loan created for user {loan.UserId} and book copy {loan.BookCopyId}");
+            try
+            {
+                await _hubContext.Clients.All
+              .SendAsync("ReceiveNotification", $"New loan created for user {loan.UserId} and book copy {loan.BookCopyId}");
+
+
+                string? connectionId = await NotificationHub.GetConnectionId(_cacheService, userId);
+                if (connectionId != null)
+                    await _hubContext.Clients.Client(connectionId)
+                        .SendAsync("ReceiveNotification", $"You have created a new loan for book copy {loan.BookCopyId} with due date {loan.DueDate}");
+            }
+            catch (Exception ex)
+            {
+                // Логируем ошибку но не прерываем запрос
+                _logger.LogError(ex, "Failed to send notification for Loan ID: {LoanId}", loan.Id);
+            }
+
+
+
+
 
             return StatusCode(201, _mapper.Map<LoanDto>(loan));
         }
