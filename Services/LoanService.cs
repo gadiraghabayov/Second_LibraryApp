@@ -1,4 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
+﻿using LibraryApp.Application.Common.Factories;
+using LibraryApp.Application.Common.Handlers;
+using LibraryApp.Application.Common.Interfaces.IRepository;
+using LibraryApp.Domain.Common.Contexts;
+using LibraryApp.Domain.Common.Singleton;
+using LibraryApp.Domain.Entities.FineEntity;
+using LibraryApp.Domain.Entities.LoanEntity;
+using LibraryApp.Domain.Enums;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace LibraryApp.Services
 {
@@ -6,15 +14,28 @@ namespace LibraryApp.Services
     {
         private readonly ILoanRepository _loanRepository;
         private readonly IBookCopyRepository _bookCopyRepository;
+        private readonly IUserRepository _userRepository;
         private readonly AppDbContext _appDbContext;
 
-        public LoanService(ILoanRepository loanRepository, IBookCopyRepository bookCopyRepository, AppDbContext appDbContext)
+        public LoanService(ILoanRepository loanRepository, IBookCopyRepository bookCopyRepository, IUserRepository userRepository, AppDbContext appDbContext)
         {
             _loanRepository = loanRepository;
             _bookCopyRepository = bookCopyRepository;
+            _userRepository = userRepository;
             _appDbContext = appDbContext;
         }
-        private const decimal FinePerDay = 20.50m;
+
+
+        public void ValidateLoan(int userId, int bookCopyId)
+        {
+            LoanHandler handler = new BookCopyAvailableHandler(_bookCopyRepository);
+            handler.SetNext(new UserOverdueHandler(_loanRepository))
+                   .SetNext(new BookAlreadyBorrowedHandler(_loanRepository))
+                   .SetNext(new UserBalanceHandler(_userRepository));
+
+            handler.Handle(userId, bookCopyId);
+        }
+
 
         public int GetOverdueDays(Loan loan) // Кол-во просроченных дней 
         {
@@ -24,9 +45,10 @@ namespace LibraryApp.Services
             return (int)Math.Max(0, (DateTime.UtcNow - loan.DueDate).TotalDays);
         }
 
-        public decimal CalculateFine(Loan loan)
+        public decimal CalculateFine(Loan loan)  
         {
-            return GetOverdueDays(loan) * FinePerDay;
+            LibrarySettings settings = LibrarySettings.Instance;
+            return GetOverdueDays(loan) * settings.DailyFineAmount;
         }
 
         public bool IsOverdue(Loan loan) // Просрочена ли выдача 
@@ -36,12 +58,16 @@ namespace LibraryApp.Services
 
         public bool CreateLoan(Loan loan)
         {
+            LibrarySettings settings = LibrarySettings.Instance;
+            loan.DueDate = DateTime.UtcNow.AddDays(settings.DefaultLoanDays);
+
+
             using var transaction = _appDbContext.Database.BeginTransaction();
 
             try 
             {
-                _loanRepository.CreateLoan(loan);
-
+                _loanRepository.Create(loan);
+                 
                 _bookCopyRepository.UpdateBookCopyStatus(loan.BookCopyId, CopyStatus.Issued);
 
                 transaction.Commit();
@@ -66,7 +92,7 @@ namespace LibraryApp.Services
                 // 1. Обновляем статус выдачи на Returned
                 loan.ReturnedAt = DateTime.UtcNow;
                 loan.Status = LoanStatus.Returned;
-                _loanRepository.UpdateLoan(loan);
+                _loanRepository.Update(loan);
 
                 // 2. Меняем статус копии книги на Available
                 _bookCopyRepository.UpdateBookCopyStatus(loan.BookCopyId, CopyStatus.Available);
@@ -74,14 +100,8 @@ namespace LibraryApp.Services
                 // 3. Если была просрочка — создаём штраф
                 if (IsOverdue(loan))
                 {
-                    var fine = new Fine
-                    {
-                        UserId = loan.UserId,
-                        LoanId = loan.Id,
-                        Amount = CalculateFine(loan),
-                        IsPaid = false,
-                        CreatedAt = DateTime.UtcNow
-                    };
+                    Fine fine = FineFactory.CreateFine(loan, CalculateFine(loan));
+          
                     _appDbContext.Fines.Add(fine);
                     _appDbContext.SaveChanges();
                 }

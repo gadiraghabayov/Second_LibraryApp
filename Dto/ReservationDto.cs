@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using LibraryApp.Models.Enums;
+using LibraryApp.Domain.Enums;
 
 namespace LibraryApp.Dto
 {

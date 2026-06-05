@@ -22,11 +22,12 @@
     </div>
 
     <script>
-        // @ts-nocheck
+        //@ts-nocheck
 
         let accessToken = null;
-        let refreshToken = null;
+        let refreshToken = null; 
         let connection = null;
+
 
         // Функция логина — вызывается при нажатии кнопки Sign In
         async function signIn() {
@@ -122,7 +123,7 @@
 
 
 <!--TODO: Send token via Authorization header  ||| СКРЫТО ПЕРЕДАЕМ ТОКЕН ЧЕРЕЗ URL С ПОМОЩЬЮ КОМАНДЫ accessTokenFactory ||| сделал -->
-<!--TODO: Implement token refresh logic  |||| ФУНКЦИЯ АВТО ОБНОВЛЕНИЕ ТОКЕНА, ОН МОЖЕТ ИСТЕЧЬ ||||  сделал ( НУЖНО РАЗОБРАТЬСЯ С JS КОДОМ !!!!!! ) -->
+<!--TODO: Implement token refresh logic  |||| ФУНКЦИЯ АВТО ОБНОВЛЕНИЕ ТОКЕНА, ОН МОЖЕТ ИСТЕЧЬ ||||  сделал  -->
 <!--TODO: Add error handling for notification sending  ||||  ЗАЩИТА ОТ КРАША ПРОГРАММЫ ПРИ ОТПРАВКЕ УВЕДОМЛЕНИЙ, <ILogger> |||| сделал  -->
 <!--TODO: Add sign in function |||| АВТО ПОЛУЧЕНИЕ И ВСТАВЛЕНИЕ ТОКЕНОВ ПРИ ВХОДЕ В СИСТЕМУ |||| сделал -->
 <!--TODO: Add auto-reconnect functionality |||| SignalR АВТОМАТИЧЕСКИ ПЕРЕСОЕДИНЯЕТСЯ С СЕРВЕРОМ, ЕСЛИ ОНО ОБОРВАЛОСЬ withAutomaticReconnect(). Без неё — соединение просто умерло и всё, уведомления больше не приходят. |||| сделал одновременно с предпоследним пунктом -->
@@ -219,5 +220,4 @@
             .catch(err => console.error(err));
     </script>
 </body>
-</html>
- -->
+</html> 

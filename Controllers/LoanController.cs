@@ -1,6 +1,10 @@
-﻿using System.Runtime.InteropServices;
+﻿ using System.Runtime.InteropServices;
 using LibraryApp.Api.Hubs;
 using LibraryApp.Api.Services.Interfaces;
+using LibraryApp.Application.Common.Builders;
+using LibraryApp.Application.Common.Handlers;
+using LibraryApp.Application.Common.Interfaces.IRepository;
+using LibraryApp.Domain.Entities.LoanEntity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.SignalR;
@@ -18,10 +22,11 @@ namespace LibraryApp.Controllers
         private readonly IHubContext<NotificationHub> _hubContext;      
         private readonly ICacheService _cacheService;
         private readonly ILogger<LoanController> _logger;
+        private readonly IBookCopyRepository _bookCopyRepository;
 
 
 
-        public LoanController(ILoanRepository loanRepository,ILoanService loanService, IMapper mapper, IHubContext<NotificationHub> hubContext, ICacheService cacheService, ILogger<LoanController> logger)
+        public LoanController(ILoanRepository loanRepository,ILoanService loanService, IMapper mapper, IHubContext<NotificationHub> hubContext, ICacheService cacheService, ILogger<LoanController> logger, IBookCopyRepository bookCopyRepository)
         {
             _loanRepository = loanRepository;
             _loanService = loanService;
@@ -29,6 +34,7 @@ namespace LibraryApp.Controllers
             _hubContext = hubContext;
             _cacheService = cacheService;
             _logger = logger;
+            _bookCopyRepository = bookCopyRepository;
         }
 
 
@@ -51,7 +57,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(404)]
         public IActionResult GetLoan(int loanId)
         {
-            if (!_loanRepository.LoanExists(loanId))
+            if (!_loanRepository.Exists(loanId))
                 return NotFound();
 
             LoanDto loan = _mapper.Map<LoanDto>(_loanRepository.GetLoan(loanId));
@@ -113,12 +119,29 @@ namespace LibraryApp.Controllers
             string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
             if (userId == null)
-                return Unauthorized(); 
+                return Unauthorized();
 
-            Loan loan = _mapper.Map<Loan>(loanCreate);
-            loan.UserId = int.Parse(userId);
 
-            if (!_loanService.CreateLoan(loan))
+
+            // Chain of Responsibility — валидация перед созданием
+            try
+            {
+                _loanService.ValidateLoan(int.Parse(userId), loanCreate.BookCopyId);
+              
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message); // конкретная причина
+            }
+
+            // Если прошли все проверки — создаём займ
+            Loan loan = new LoanBuilder()
+                .WithUser(int.Parse(userId))
+                .WithBookCopy(loanCreate.BookCopyId)
+                .Build();
+          
+
+            if (!_loanService.CreateLoan(loan)) 
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
@@ -154,7 +177,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(500)]
         public IActionResult ReturnLoan(int loanId)
         {
-            if (!_loanRepository.LoanExists(loanId))
+            if (!_loanRepository.Exists(loanId))
                 return NotFound();
 
             Loan loan = _loanRepository.GetLoan(loanId);
@@ -178,7 +201,7 @@ namespace LibraryApp.Controllers
             if (loanUpdate == null)
                 return BadRequest(ModelState);
 
-            if (!_loanRepository.LoanExists(loanId))
+            if (!_loanRepository.Exists(loanId))
                 return NotFound();
 
             if (!ModelState.IsValid)
@@ -187,13 +210,13 @@ namespace LibraryApp.Controllers
             Loan loan = _mapper.Map<Loan>(loanUpdate);
             loan.Id = loanId;
 
-            if (!_loanRepository.UpdateLoan(loan))
+            if (!_loanRepository.Update(loan))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
             }
             return NoContent();
-        }
+        }  
 
 
         [HttpDelete("{loanId}")]
@@ -202,12 +225,12 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(500)]
         public IActionResult DeleteLoan(int loanId) 
         {
-            if (!_loanRepository.LoanExists(loanId))
+            if (!_loanRepository.Exists(loanId))
                 return NotFound();
 
             Loan loan = _loanRepository.GetLoan(loanId);
 
-            if (!_loanRepository.DeleteLoan(loan))
+            if (!_loanRepository.Delete(loan))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);

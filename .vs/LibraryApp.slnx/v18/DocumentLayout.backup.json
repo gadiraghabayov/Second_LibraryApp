@@ -3,44 +3,84 @@
   "WorkspaceRootPath": "D:\\LibraryApp\\LibraryApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\wwwroot\\test.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:wwwroot\\test.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\book\\getbookbyid\\getbookbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\globalusings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:globalusings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\book\\getbooks\\getbooksqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\hubs\\notificationhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:hubs\\notificationhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\bookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\finecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\finecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\deleteuser\\deleteusercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\loancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\loancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\deleteuser\\deleteusercommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\updateuser\\updateusercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\repositories\\finerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:repositories\\finerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\updateuser\\dtos\\updateuserreqdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\services\\cacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:services\\cacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\updateuser\\updateusercommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|d:\\libraryapp\\libraryapp\\services\\interfaces\\icacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1DF72E1-6FE8-DD72-4796-62A0B0B0295B}|LibraryApp.Api.csproj|solutionrelative:services\\interfaces\\icacheservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\updateuser\\dtos\\updateuserresdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\createuser\\createusercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\createuser\\createusercommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\createuser\\dtos\\createuserresdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\commands\\user\\createuser\\dtos\\createuserreqdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getusers\\getusersqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getusers\\getusersquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getusers\\dtos\\getusersresdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getusers\\dtos\\getusersreqdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyid\\getuserbyidqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyid\\getuserbyidquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyid\\dtos\\getuserbyidresdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyid\\dtos\\getuserbyidreqdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyemail\\getuserbyemailqueryhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyemail\\getuserbyemailquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyemail\\dtos\\getuserbyemailresdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C5AD8C15-8BC3-4F4F-8820-D959DDC23C3D}|..\\LibraryApp.Application\\LibraryApp.Application.csproj|d:\\libraryapp\\libraryapp.application\\cqrs\\queries\\user\\getuserbyemail\\dtos\\getuserbyemailreqdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -49,141 +89,349 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedHeight": 383,
-          "SelectedChildIndex": 9,
+          "DockedHeight": 319,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GetBookByIdQueryHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBookById\\GetBookByIdQueryHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBookById\\GetBookByIdQueryHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBookById\\GetBookByIdQueryHandler.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBookById\\GetBookByIdQueryHandler.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAIwAgAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:40:25.271Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GetBooksQueryHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBooks\\GetBooksQueryHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBooks\\GetBooksQueryHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBooks\\GetBooksQueryHandler.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\Book\\GetBooks\\GetBooksQueryHandler.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAIwBcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:40:13.628Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "BookController.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\BookController.cs",
+              "RelativeDocumentMoniker": "Controllers\\BookController.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\BookController.cs*",
+              "RelativeToolTip": "Controllers\\BookController.cs*",
+              "ViewState": "AgIAACgAAAAAAAAAAAAQwBAAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:38:17.198Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserController.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\UserController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\UserController.cs",
+              "RelativeToolTip": "Controllers\\UserController.cs",
+              "ViewState": "AgIAAKMAAAAAAAAAAAAcwLQAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:37:39.292Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DeleteUserCommandHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommandHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommandHandler.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommandHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:37:22.867Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "DeleteUserCommand.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommand.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommand.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommand.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\DeleteUser\\DeleteUserCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:37:16.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "UpdateUserCommandHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommandHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommandHandler.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommandHandler.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAIwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:36:40.143Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UpdateUserCommand.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommand.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommand.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommand.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\UpdateUserCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:36:34.947Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UpdateUserResDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserResDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserResDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserResDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserResDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:36:29.54Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "UpdateUserReqDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserReqDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserReqDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserReqDto.cs*",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\UpdateUser\\Dtos\\UpdateUserReqDto.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:36:23.282Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CreateUserCommandHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommandHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommandHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommandHandler.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommandHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:36:04.205Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CreateUserCommand.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommand.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommand.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommand.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\CreateUserCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:35:57.679Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CreateUserResDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserResDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserResDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserResDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserResDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:35:51.971Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CreateUserReqDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserReqDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserReqDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserReqDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Commands\\User\\CreateUser\\Dtos\\CreateUserReqDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:35:45.743Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "GetUsersQueryHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQueryHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQueryHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQueryHandler.cs*",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQueryHandler.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:35:17.507Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "GetUsersQuery.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQuery.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQuery.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQuery.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\GetUsersQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:35:08.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "GetUsersResDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersResDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersResDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersResDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersResDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:35:02.657Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "GetUsersReqDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersReqDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersReqDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersReqDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUsers\\Dtos\\GetUsersReqDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:34:56.289Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "GetUserByIdQueryHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQueryHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQueryHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQueryHandler.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQueryHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:34:38.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "GetUserByIdQuery.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQuery.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQuery.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQuery.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\GetUserByIdQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:34:09.758Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "GetUserByIdResDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdResDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdResDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdResDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdResDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:34:08.179Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "GetUserByIdReqDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdReqDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdReqDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdReqDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserById\\Dtos\\GetUserByIdReqDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:32:41.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "GetUserByEmailQueryHandler.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQueryHandler.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQueryHandler.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQueryHandler.cs*",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQueryHandler.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-05T07:32:08.873Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "GlobalUsings.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\GlobalUsings.cs",
-              "RelativeDocumentMoniker": "GlobalUsings.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\GlobalUsings.cs*",
-              "RelativeToolTip": "GlobalUsings.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "DocumentIndex": 23,
+              "Title": "GetUserByEmailQuery.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQuery.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQuery.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQuery.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\GetUserByEmailQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-24T12:33:19.467Z",
+              "WhenOpened": "2026-06-05T07:32:01.079Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAYwJAAAAAhAAAAAAAAAA==",
+              "DocumentIndex": 24,
+              "Title": "GetUserByEmailResDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailResDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailResDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailResDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailResDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T09:40:28.619Z",
+              "WhenOpened": "2026-06-05T07:31:54.001Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "FineRepository.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Repositories\\FineRepository.cs",
-              "RelativeDocumentMoniker": "Repositories\\FineRepository.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Repositories\\FineRepository.cs",
-              "RelativeToolTip": "Repositories\\FineRepository.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAowD0AAAAbAAAAAAAAAA==",
+              "DocumentIndex": 25,
+              "Title": "GetUserByEmailReqDto.cs",
+              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailReqDto.cs",
+              "RelativeDocumentMoniker": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailReqDto.cs",
+              "ToolTip": "D:\\LibraryApp\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailReqDto.cs",
+              "RelativeToolTip": "..\\LibraryApp.Application\\Cqrs\\Queries\\User\\GetUserByEmail\\Dtos\\GetUserByEmailReqDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T09:14:02.505Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "CacheService.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Services\\CacheService.cs",
-              "RelativeDocumentMoniker": "Services\\CacheService.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Services\\CacheService.cs",
-              "RelativeToolTip": "Services\\CacheService.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAA1wAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T07:47:41.108Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "LoanController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\LoanController.cs",
-              "RelativeDocumentMoniker": "Controllers\\LoanController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\LoanController.cs",
-              "RelativeToolTip": "Controllers\\LoanController.cs",
-              "ViewState": "AgIAAHQAAAAAAAAAAAAswIwAAABOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T05:28:14.846Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "FineController.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Controllers\\FineController.cs",
-              "RelativeDocumentMoniker": "Controllers\\FineController.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Controllers\\FineController.cs",
-              "RelativeToolTip": "Controllers\\FineController.cs",
-              "ViewState": "AgIAAG8AAAAAAAAAAAAQwK8AAAA0AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T05:28:12.391Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "NotificationHub.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Hubs\\NotificationHub.cs",
-              "RelativeDocumentMoniker": "Hubs\\NotificationHub.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Hubs\\NotificationHub.cs",
-              "RelativeToolTip": "Hubs\\NotificationHub.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAYwAgAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-19T06:44:35.468Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ICacheService.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Services\\Interfaces\\ICacheService.cs",
-              "RelativeDocumentMoniker": "Services\\Interfaces\\ICacheService.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Services\\Interfaces\\ICacheService.cs",
-              "RelativeToolTip": "Services\\Interfaces\\ICacheService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-22T04:17:50.289Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "test.html",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\wwwroot\\test.html",
-              "RelativeDocumentMoniker": "wwwroot\\test.html",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\wwwroot\\test.html*",
-              "RelativeToolTip": "wwwroot\\test.html*",
-              "ViewState": "AgIAAIcAAAAAAAAAAAAAANUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-05-21T04:14:45.206Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\LibraryApp\\LibraryApp\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\LibraryApp\\LibraryApp\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFIAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-17T17:33:08.947Z",
+              "WhenOpened": "2026-06-05T07:31:47.182Z",
               "EditorCaption": ""
             }
           ]

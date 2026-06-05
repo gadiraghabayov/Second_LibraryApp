@@ -1,4 +1,14 @@
 ﻿using AutoMapper;
+using LibraryApp.Domain.Entities.AuthorEntity;
+using LibraryApp.Domain.Entities.BookCopyEntity;
+using LibraryApp.Domain.Entities.BookEntity;
+using LibraryApp.Domain.Entities.CategoryEntity;
+using LibraryApp.Domain.Entities.FineEntity;
+using LibraryApp.Domain.Entities.LoanEntity;
+using LibraryApp.Domain.Entities.PublisherEntity;
+using LibraryApp.Domain.Entities.ReservationEntity;
+using LibraryApp.Domain.Entities.ReviewEntity;
+using LibraryApp.Domain.Entities.UserEntity;
 
 namespace LibraryApp.Helpers
 {

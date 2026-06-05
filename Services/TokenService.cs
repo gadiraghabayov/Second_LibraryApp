@@ -1,4 +1,5 @@
 ﻿using System.Security.Cryptography;
+using LibraryApp.Domain.Entities.UserEntity;
 
 namespace LibraryApp.Services
 {

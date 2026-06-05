@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using LibraryApp.Models.Enums;
+using LibraryApp.Domain.Enums;
 
 namespace LibraryApp.Dto
 {
@@ -17,12 +17,6 @@ namespace LibraryApp.Dto
 
     public class CreateLoanDto
     {
-        [Required]
-        public DateTime DueDate { get; set; }
-
-        [Required]
-        public int UserId { get; set; }
-
         [Required]
         public int BookCopyId { get; set; }
     }

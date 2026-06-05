@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace LibraryApp.Dto
+﻿namespace LibraryApp.Dto
 {
     public class ReviewDto
     {

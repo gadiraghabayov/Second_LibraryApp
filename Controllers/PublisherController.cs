@@ -1,94 +1,125 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using LibraryApp.Application.Cqrs.Commands.Publisher.CreatePublisher;
+using LibraryApp.Application.Cqrs.Commands.Publisher.CreatePublisher.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Publisher.DeletePublisher;
+using LibraryApp.Application.Cqrs.Commands.Publisher.UpdatePublisher;
+using LibraryApp.Application.Cqrs.Commands.Publisher.UpdatePublisher.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherById;
+using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherByName;
+using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherByName.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublishers;
+using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublishers.Dtos;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")]
-    public class PublisherController : Controller
+    [Authorize(Roles = "Admin, User")]
+    public class PublisherController(IMediator mediator) : ControllerBase
     {
-        private readonly IPublisherRepository _publisherRepository;
-        private readonly IMapper _mapper;
-
-        public PublisherController(IPublisherRepository publisherRepository, IMapper mapper)
-        {
-            _publisherRepository = publisherRepository;
-            _mapper = mapper;
-        }
          
         [HttpGet]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(IEnumerable<PublisherDto>))]
-        public IActionResult GetPublishers()
+        [ProducesResponseType(200, Type = typeof(IEnumerable<GetPublishersResDto>))]
+        public async Task<IActionResult> GetPublishers()
         {
-            ICollection<PublisherDto> publishers = _mapper.Map<ICollection<PublisherDto>>(_publisherRepository.GetPublishers());
-
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
+            List<GetPublishersResDto> publishers = await mediator.Send(new GetPublishersQuery());
             return Ok(publishers);
+            //ICollection<PublisherDto> publishers = _mapper.Map<ICollection<PublisherDto>>(_publisherRepository.GetPublishers());
+
+            //if (!ModelState.IsValid)    
+            //{
+            //    return BadRequest(ModelState);
+            //}
+            //return Ok(publishers);
         }
 
-
+          
         [HttpGet("{publisherId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(PublisherDto))]
+        [ProducesResponseType(200, Type = typeof(GetPublisherByIdResDto))]
         [ProducesResponseType(404)]
-        public IActionResult GetPublisher(int publisherId)
+        public async Task<IActionResult> GetPublisher(int publisherId)
         {
-            if(!_publisherRepository.PublisherExists(publisherId))
-                return NotFound();
+            GetPublisherByIdResDto publisher = await mediator.Send(new GetPublisherByIdQuery
+            {
+                Request = new GetPublisherByIdReqDto { Id = publisherId }
+            });   
 
-            PublisherDto publisher = _mapper.Map<PublisherDto>(_publisherRepository.GetPublisher(publisherId));
+            if (publisher == null) return NotFound(); 
 
-            if(!ModelState.IsValid)
-                return BadRequest(ModelState);
-           
             return Ok(publisher);
+            //if(!_publisherRepository.Exists(publisherId))
+            //    return NotFound();
+
+            //PublisherDto publisher = _mapper.Map<PublisherDto>(_publisherRepository.GetPublisher(publisherId));
+
+            //if(!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+           
+            //return Ok(publisher);
         }
 
 
         [HttpGet("name/{name}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(PublisherDto))]
+        [ProducesResponseType(200, Type = typeof(GetPublisherByNameResDto))]
         [ProducesResponseType(404)]
-        public IActionResult GetPublisherByName(string name)
+        public async Task<IActionResult> GetPublisherByName(string name)
         {
-            PublisherDto publisher = _mapper.Map<PublisherDto>(_publisherRepository.GetPublisherByName(name));
-
-            if (publisher == null)
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            GetPublisherByNameResDto publisher = await mediator.Send(new GetPublisherByNameQuery
+            {
+                Request = new GetPublisherByNameReqDto { Name = name }
+            });
+              
+            if (publisher == null) return NotFound();
 
             return Ok(publisher);
+
+            //PublisherDto publisher = _mapper.Map<PublisherDto>(_publisherRepository.GetPublisherByName(name));
+
+            //if (publisher == null)
+            //    return NotFound();
+
+            //if (!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //return Ok(publisher);
         }
 
 
 
         [HttpPost]
-        [ProducesResponseType(201, Type = typeof(PublisherDto))]
+        [ProducesResponseType(201, Type = typeof(CreatePublisherResDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public IActionResult CreatePublisher([FromBody] CreatePublisherDto publisherCreate)
+        public async Task<IActionResult> CreatePublisher([FromBody] CreatePublisherReqDto publisherCreate)
         {
-            if (publisherCreate == null)
-                return BadRequest(ModelState);
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            Publisher publisher = _mapper.Map<Publisher>(publisherCreate);
-
-            if (!_publisherRepository.CreatePublisher(publisher))
+            CreatePublisherResDto createdPublisher = await mediator.Send(new CreatePublisherCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Request = publisherCreate
+            });
+              
+            if (createdPublisher == null) return NotFound();
 
-            return StatusCode(201, _mapper.Map<PublisherDto>(publisher));
+            return StatusCode(201, createdPublisher);
+            //if (publisherCreate == null)
+            //    return BadRequest(ModelState);   
+
+            //if (!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //Publisher publisher = _mapper.Map<Publisher>(publisherCreate);
+
+            //if (!_publisherRepository.Create(publisher))
+            //{
+            //    ModelState.AddModelError("", "Something went wrong while saving");
+            //    return StatusCode(500, ModelState);
+            //}
+
+            //return StatusCode(201, _mapper.Map<PublisherDto>(publisher));
         }
 
 
@@ -97,28 +128,37 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult UpdatePublisher(int publisherId,  [FromBody] UpdatePublisherDto publisherUpdate)
+        public async Task<IActionResult> UpdatePublisher(int publisherId,  [FromBody] UpdatePublisherReqDto  publisherUpdate)
         {
-            if ( publisherUpdate == null)
-                return BadRequest(ModelState);
-             
-            if(!_publisherRepository.PublisherExists(publisherId))
-                return NotFound();
-
-
-            if(!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            Publisher publisher = _mapper.Map<Publisher>(publisherUpdate);
-            publisher.Id = publisherId;
-
-            if (!_publisherRepository.UpdatePublisher(publisher))
+            UpdatePublisherResDto updatedPublisher = await mediator.Send(new UpdatePublisherCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Id = publisherId,
+                Request = publisherUpdate
+            });
+
+            if (updatedPublisher == null) return NotFound();
 
             return NoContent();
+            //if ( publisherUpdate == null)
+            //    return BadRequest(ModelState);
+
+            //if(!_publisherRepository.Exists(publisherId))
+            //    return NotFound();
+
+
+            //if(!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //Publisher publisher = _mapper.Map<Publisher>(publisherUpdate);
+            //publisher.Id = publisherId;
+
+            //if (!_publisherRepository.Update(publisher))
+            //{
+            //    ModelState.AddModelError("", "Something went wrong while saving");
+            //    return StatusCode(500, ModelState);
+            //}
+
+            //return NoContent();
         }
 
 
@@ -126,20 +166,28 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeletePublisher(int publisherId)
+        public async Task<IActionResult> DeletePublisher(int publisherId)
         {
-            if (!_publisherRepository.PublisherExists(publisherId))
-                return NotFound();
-
-            Publisher publisher = _publisherRepository.GetPublisher(publisherId);
-
-            if (!_publisherRepository.DeletePublisher(publisher))
+            bool deletePublisher = await mediator.Send(new DeletePublisherCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Id = publisherId
+            });
 
-            return NoContent();
+            if (!deletePublisher) return NotFound();
+
+            return NoContent();  
+            //if (!_publisherRepository.Exists(publisherId))
+            //    return NotFound();
+
+            //Publisher publisher = _publisherRepository.GetPublisher(publisherId);
+
+            //if (!_publisherRepository.Delete(publisher))
+            //{
+            //    ModelState.AddModelError("", "Something went wrong while saving");
+            //    return StatusCode(500, ModelState);
+            //}
+
+            //return NoContent();
         }
     }
 }

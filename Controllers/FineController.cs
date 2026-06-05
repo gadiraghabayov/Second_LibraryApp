@@ -1,5 +1,7 @@
 ﻿using LibraryApp.Api.Hubs;
 using LibraryApp.Api.Services.Interfaces;
+using LibraryApp.Application.Common.Interfaces.IRepository;
+using LibraryApp.Domain.Entities.FineEntity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
@@ -45,7 +47,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(404)]
         public IActionResult GetFine( int fineId)
         {
-            if (!_fineRepository.FineExists(fineId))
+            if (!_fineRepository.Exists(fineId))
                 return NotFound();
 
             FineDto fine = _mapper.Map<FineDto>(_fineRepository.GetFine(fineId));
@@ -110,7 +112,7 @@ namespace LibraryApp.Controllers
             Fine fine = _mapper.Map<Fine>(fineCreate);
             fine.UserId = int.Parse(userId);
 
-            if (!_fineRepository.CreateFine(fine))
+            if (!_fineRepository.Create(fine))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
@@ -149,7 +151,7 @@ namespace LibraryApp.Controllers
             if (fineUpdate == null)
                 return BadRequest(ModelState);
 
-            if (!_fineRepository.FineExists(fineId))
+            if (!_fineRepository.Exists(fineId))
                 return NotFound();
 
             if (!ModelState.IsValid)
@@ -158,7 +160,7 @@ namespace LibraryApp.Controllers
             Fine fine = _mapper.Map<Fine>(fineUpdate);
             fine.Id = fineId;
 
-            if (!_fineRepository.UpdateFine(fine))
+            if (!_fineRepository.Update(fine))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
@@ -173,12 +175,12 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(500)]
         public IActionResult DeleteFine(int fineId) 
         {
-            if (!_fineRepository.FineExists(fineId))
+            if (!_fineRepository.Exists(fineId))
                 return NotFound();
 
             Fine fine = _fineRepository.GetFine(fineId);
 
-            if (!_fineRepository.DeleteFine(fine))
+            if (!_fineRepository.Delete(fine))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);

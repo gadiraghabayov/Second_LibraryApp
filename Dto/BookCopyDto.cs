@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using LibraryApp.Models.Enums;
+using LibraryApp.Domain.Enums;
 
 namespace LibraryApp.Dto
 {
-    public class BookCopyDto
+    public class BookCopyDto 
     {
         public int Id { get; set; }
         public string InventoryNumber { get; set; } = string.Empty;

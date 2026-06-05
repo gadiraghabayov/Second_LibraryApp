@@ -1,4 +1,6 @@
-﻿namespace LibraryApp.Services.Interfaces
+﻿using LibraryApp.Domain.Entities.UserEntity;
+
+namespace LibraryApp.Services.Interfaces
 {
     public interface ITokenService
     {

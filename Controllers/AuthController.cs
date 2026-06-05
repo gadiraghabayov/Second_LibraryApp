@@ -1,4 +1,7 @@
-﻿namespace LibraryApp.Controllers
+﻿using LibraryApp.Application.Common.Interfaces.IRepository;
+using LibraryApp.Domain.Entities.UserEntity;
+
+namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -42,7 +45,7 @@
             // хэшируем пароль — никогда не храним пароль в открытом виде
             user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(registerDto.Password);
 
-            if (!_userRepository.CreateUser(user))
+            if (!_userRepository.Create(user))
             {
                 ModelState.AddModelError("", "Something went wrong while saving");
                 return StatusCode(500, ModelState);
@@ -55,7 +58,7 @@
             // сохраняем Refresh токен в БД
             user.RefreshToken = refreshToken;
             user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
-            _userRepository.UpdateUser(user);
+            _userRepository.Update(user);
 
             return StatusCode(201, new AuthResponseDto
             {
@@ -98,7 +101,7 @@
             // сохраняем Refresh токен в БД
             user.RefreshToken = refreshToken;
             user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
-            _userRepository.UpdateUser(user);
+            _userRepository.Update(user);
 
             return Ok(new AuthResponseDto
             {
@@ -138,7 +141,7 @@
             // сохраняем новый Refresh токен в БД
             user.RefreshToken = newRefreshToken;
             user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
-            _userRepository.UpdateUser(user);
+            _userRepository.Update(user);
 
             return Ok(new AuthResponseDto
             {

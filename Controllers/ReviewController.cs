@@ -1,110 +1,154 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using LibraryApp.Application.Cqrs.Commands.Review.CreateReview;
+using LibraryApp.Application.Cqrs.Commands.Review.CreateReview.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Review.DeleteReview;
+using LibraryApp.Application.Cqrs.Commands.Review.UpdateReview;
+using LibraryApp.Application.Cqrs.Commands.Review.UpdateReview.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviewById;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviewById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviews;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviews.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByBookId;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByBookId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByUserId;
+using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByUserId.Dtos;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     [Authorize]
-    public class ReviewController : Controller
+    public class ReviewController(IMediator mediator) : ControllerBase
     {
-        private readonly IReviewRepository _reviewRepository;
-        private readonly IMapper _mapper;
-
-        public ReviewController(IReviewRepository reviewRepository, IMapper mapper)
-        {
-            _reviewRepository = reviewRepository;
-            _mapper = mapper;
-        }
-
+  
         [HttpGet]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ICollection<ReviewDto>))]
-        public IActionResult GetReviews()
+        [ProducesResponseType(200, Type = typeof(ICollection<GetReviewsResDto>))]
+        public async Task<IActionResult> GetReviews()
         {
-            ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviews());
-
-            if(!ModelState.IsValid)
-                return BadRequest(ModelState);
-
+            List<GetReviewsResDto> reviews = await mediator.Send(new GetReviewsQuery());
             return Ok(reviews);
+            //ICollection<GetReviewsResDto> reviews = _mapper.Map<ICollection<GetReviewsResDto>>(_reviewRepository.GetReviews());
+
+            //if(!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //return Ok(reviews); 
         }
           
         [HttpGet("{reviewId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ReviewDto))]
+        [ProducesResponseType(200, Type = typeof(GetReviewByIdResDto))]
         [ProducesResponseType(404)]
-        public IActionResult GetReview(int reviewId) 
+        public async Task<IActionResult> GetReview(int reviewId) 
         {
-            if(!_reviewRepository.ReviewExists(reviewId))
-                return NotFound();
+            GetReviewByIdResDto review = await mediator.Send(new GetReviewByIdQuery
+            {
+                Request = new GetReviewByIdReqDto { Id = reviewId }
+            });
 
-            ReviewDto review = _mapper.Map<ReviewDto>(_reviewRepository.GetReview(reviewId)); 
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (review == null) return NotFound();
 
             return Ok(review);
+            //if(!_reviewRepository.Exists(reviewId))
+            //    return NotFound();
+
+            //ReviewDto review = _mapper.Map<ReviewDto>(_reviewRepository.GetReview(reviewId)); 
+
+            //if (!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //return Ok(review);
 
         }
 
 
         [HttpGet("user/{userId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ICollection<ReviewDto>))]
+        [ProducesResponseType(200, Type = typeof(ICollection<GetReviewsByUserIdResDto>))]
         [ProducesResponseType(404)]
-        public IActionResult GetReviewByUserId(int userId)
+        public async Task<IActionResult> GetReviewsByUserId(int userId)
         {
-            ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviewsByUserId(userId));
+            var reviews = await mediator.Send(new GetReviewsByUserIdQuery
+            {
+                Request = new GetReviewsByUserIdReqDto { UserId = userId }
+            }); 
 
-            if ( reviews == null || !reviews.Any())
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState); 
+            if (reviews == null) return NotFound();
 
             return Ok(reviews);
+
+            //ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviewsByUserId(userId));
+
+            //if ( reviews == null || !reviews.Any())
+            //    return NotFound();
+
+            //if (!ModelState.IsValid)
+            //    return BadRequest(ModelState); 
+
+            //return Ok(reviews);
         }
 
 
         [HttpGet("book/{bookId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ICollection<ReviewDto>))]
+        [ProducesResponseType(200, Type = typeof(ICollection<GetReviewsByBookIdResDto>))]
         [ProducesResponseType(404)]
-        public IActionResult GetReviewsByBookId(int bookId)
+        public async Task<IActionResult> GetReviewsByBookId(int bookId)
         {
-            ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviewsByBookId(bookId));
+            List<GetReviewsByBookIdResDto> reviews = await mediator.Send(new GetReviewsByBookIdQuery
+            {
+                Request = new GetReviewsByBookIdReqDto { BookId = bookId }
+            });
 
-            if (reviews == null || !reviews.Any())
-                return NotFound();
+            if (reviews == null) return NotFound();
 
-            if(!ModelState.IsValid)
-                return BadRequest(ModelState); 
-            
             return Ok(reviews);
+
+            //ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviewsByBookId(bookId));
+
+            //if (reviews == null || !reviews.Any())
+            //    return NotFound();
+
+            //if(!ModelState.IsValid)
+            //    return BadRequest(ModelState); 
+
+            //return Ok(reviews);
         }
 
 
         [HttpPost]
-        [ProducesResponseType(201, Type = typeof(ReviewDto))]
+        [ProducesResponseType(201, Type = typeof(CreateReviewResDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public IActionResult CreateReview([FromBody] CreateReviewDto reviewCreate)
+        public async Task<IActionResult> CreateReview([FromBody] CreateReviewReqDto reviewCreate)
         {
-            if (reviewCreate == null)
-                return BadRequest(ModelState);
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            Review review = _mapper.Map<Review>(reviewCreate); 
-
-            if (!_reviewRepository.CreateReview(review))
+            CreateReviewResDto createdReview = await mediator.Send(new CreateReviewCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Request = reviewCreate
+            });
 
-            return StatusCode(201, _mapper.Map<ReviewDto>(review));
+            if (createdReview == null) return BadRequest();
+
+            return StatusCode(201, createdReview);
+
+
+            //if (reviewCreate == null)
+            //    return BadRequest(ModelState);
+
+            //if (!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //Review review = _mapper.Map<Review>(reviewCreate); 
+
+            //if (!_reviewRepository.Create(review))
+            //{
+            //    ModelState.AddModelError("", "Something went wrong while saving");
+            //    return StatusCode(500, ModelState);
+            //}
+
+            //return StatusCode(201, _mapper.Map<ReviewDto>(review));
         }
 
 
@@ -113,28 +157,37 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult UpdateReview(int reviewId, [FromBody] UpdateReviewDto reviewUpdate)
+        public async Task<IActionResult> UpdateReview(int reviewId, [FromBody] UpdateReviewReqDto reviewUpdate)
         {
-            if (reviewUpdate == null)
-                return BadRequest(ModelState);
-
-            if (!_reviewRepository.ReviewExists(reviewId))
-                return NotFound();
-
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            Review review = _mapper.Map<Review>(reviewUpdate);
-            review.Id = reviewId;
-
-            if (!_reviewRepository.UpdateReview(review))
+            var updatedReview = await mediator.Send(new UpdateReviewCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Id = reviewId,
+                Request = reviewUpdate
+            });
+
+            if (updatedReview == null) return NotFound();
 
             return NoContent();
+            //if (reviewUpdate == null) 
+            //    return BadRequest(ModelState);
+
+            //if (!_reviewRepository.Exists(reviewId))
+            //    return NotFound();
+
+
+            //if (!ModelState.IsValid)
+            //    return BadRequest(ModelState);
+
+            //Review review = _mapper.Map<Review>(reviewUpdate);
+            //review.Id = reviewId;
+
+            //if (!_reviewRepository.Update(review))
+            //{
+            //    ModelState.AddModelError("", "Something went wrong while saving");
+            //    return StatusCode(500, ModelState);
+            //}
+
+            //return NoContent();
         }
 
 
@@ -142,20 +195,29 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeleteReview(int reviewId)
+        public async Task<IActionResult> DeleteReview(int reviewId)
         {
-            if (!_reviewRepository.ReviewExists(reviewId))
-                return NotFound();
-
-            Review review = _reviewRepository.GetReview(reviewId);
-
-            if (!_reviewRepository.DeleteReview(review))
+            bool deletedReview = await mediator.Send(new DeleteReviewCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Id = reviewId
+            });
+
+            if (!deletedReview) return NotFound();
 
             return NoContent();
+
+            //if (!_reviewRepository.Exists(reviewId))
+            //    return NotFound();
+
+            //Review review = _reviewRepository.GetReview(reviewId);
+
+            //if (!_reviewRepository.Delete(review))
+            //{
+            //    ModelState.AddModelError("", "Something went wrong while saving");
+            //    return StatusCode(500, ModelState);
+            //}
+
+            //return NoContent();
         }
     }
 
