@@ -1,143 +1,106 @@
-﻿using LibraryApp.Api.Hubs;
-using LibraryApp.Api.Services.Interfaces;
-using LibraryApp.Application.Common.Interfaces.IRepository;
-using LibraryApp.Domain.Entities.FineEntity;
+﻿using LibraryApp.Application.Cqrs.Commands.Fines.CreateFine;
+using LibraryApp.Application.Cqrs.Commands.Fines.CreateFine.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Fines.DeleteFine;
+using LibraryApp.Application.Cqrs.Commands.Fines.UpdateFine;
+using LibraryApp.Application.Cqrs.Commands.Fines.UpdateFine.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFineById;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFineById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFines;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFines.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFinesByLoanId;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFinesByLoanId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFinesByUserId;
+using LibraryApp.Application.Cqrs.Queries.Fines.GetFinesByUserId.Dtos;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     [Authorize( Roles = "Admin, Librarian, User" )]
-    public class FineController : ControllerBase
+    public class FineController(IMediator mediator) : ControllerBase
     {
-        private readonly IFineRepository _fineRepository;
-        private readonly IMapper _mapper;
-        private readonly IHubContext<NotificationHub> _hubContext;
-        private readonly ICacheService _cacheService;
-        private readonly ILogger<FineController> _logger;
-
-        public FineController(IFineRepository fineRepository, IMapper mapper, IHubContext<NotificationHub> hubContext, ICacheService cacheService, ILogger<FineController> logger   )
-        {
-            _fineRepository = fineRepository;
-            _mapper = mapper;
-            _hubContext = hubContext;
-            _cacheService = cacheService;
-            _logger = logger;
-        }
-
+      
         [HttpGet]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ICollection<FineDto>))]
-        public IActionResult GetFines()
+        [ProducesResponseType(200, Type = typeof(ICollection<GetFinesResDto>))]
+        public async Task<IActionResult> GetFines()  
         {
-            ICollection<FineDto> fines = _mapper.Map<ICollection<FineDto>>(_fineRepository.GetFines());
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
+            List<GetFinesResDto> fines = await mediator.Send(new GetFinesQuery());
             return Ok(fines);
         }
 
 
         [HttpGet("{fineId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(FineDto))]
+        [ProducesResponseType(200, Type = typeof(GetFineByIdResDto))]
         [ProducesResponseType(404)]
-        public IActionResult GetFine( int fineId)
+        public async Task<IActionResult> GetFine( int fineId)
         {
-            if (!_fineRepository.Exists(fineId))
-                return NotFound();
+            GetFineByIdResDto fine = await mediator.Send(new GetFineByIdQuery
+            {
+                Request = new GetFineByIdReqDto { Id = fineId }
+            });
 
-            FineDto fine = _mapper.Map<FineDto>(_fineRepository.GetFine(fineId));
-
-            if(!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (fine == null) return NotFound();
 
             return Ok(fine);
         }
 
         [HttpGet("user/{userId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ICollection<FineDto>))]
+        [ProducesResponseType(200, Type = typeof(ICollection<GetFinesByUserIdResDto>))]
         [ProducesResponseType(404)]
-        public IActionResult GetFinesByUserId( int userId)
+        public async Task<IActionResult> GetFinesByUserId( int userId)
         {
-            ICollection<FineDto> fines = _mapper.Map<ICollection<FineDto>>(_fineRepository.GetFinesByUserId(userId));
+            List<GetFinesByUserIdResDto> fines = await mediator.Send(new GetFinesByUserIdQuery
+            {
+                Request = new GetFinesByUserIdReqDto { UserId = userId }
+            });
 
-            if ( fines  == null || !fines.Any() )
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (!fines.Any()) return NotFound(); 
 
             return Ok(fines);
         }
 
         [HttpGet("loan/{loanId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(ICollection<FineDto>))]
+        [ProducesResponseType(200, Type = typeof(ICollection<GetFinesByLoanIdResDto>))]
         [ProducesResponseType(404)]
-        public IActionResult GetFinesByLoanId( int loanId)
+        public async Task<IActionResult> GetFinesByLoanId( int loanId)
         {
-            ICollection<FineDto> fines = _mapper.Map<ICollection<FineDto>>(_fineRepository.GetFinesByLoanId(loanId));
+            List<GetFinesByLoanIdResDto> fines = await mediator.Send(new GetFinesByLoanIdQuery
+            {
+                Request = new GetFinesByLoanIdReqDto { LoanId = loanId }
+            });
 
-            if ( fines == null || !fines.Any() )
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (!fines.Any()) return NotFound();
 
             return Ok(fines);
         }
 
         [HttpPost]
-        [ProducesResponseType(201, Type = typeof(FineDto))]
+        [ProducesResponseType(201, Type = typeof(CreateFineResDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public async Task<IActionResult> CreateFine([FromBody] CreateFineDto fineCreate)
+        public async Task<IActionResult> CreateFine([FromBody] CreateFineReqDto fineCreate)
         {
-            if ( fineCreate == null )
-                return BadRequest(ModelState);
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-
-            if (userId == null)
-                return Unauthorized();
-
-            Fine fine = _mapper.Map<Fine>(fineCreate);
-            fine.UserId = int.Parse(userId);
-
-            if (!_fineRepository.Create(fine))
-            {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
-
-
             try
             {
-                await _hubContext.Clients.All
-               .SendAsync("ReceiveNotification", $"New fine created for User ID: {fine.UserId}, Amount: {fine.Amount:C}");
+                CreateFineResDto createdFine = await mediator.Send(new CreateFineCommand
+                {
+                    Request = fineCreate
 
+                });
 
-                string? connectionId = await NotificationHub.GetConnectionId(_cacheService, userId);
-                if (connectionId != null)
-                    await _hubContext.Clients.Client(connectionId)
-                        .SendAsync("ReceiveNotification", $"You have a new fine of {fine.Amount:C} for Loan ID: {fine.LoanId}");
+                return StatusCode(201, createdFine);
             }
-            catch (Exception ex)
+            catch (InvalidOperationException ex)
             {
-                _logger.LogError(ex, "Failed to send fine notification for Fine ID: {FineId}", fine.Id);
+                return BadRequest(ex.Message);
             }
-
-
-
-            return StatusCode(201, _mapper.Map<FineDto>(fine));
         }
 
 
@@ -146,25 +109,16 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult UpdateFine(int fineId, [FromBody] UpdateFineDto fineUpdate)
+        public async Task<IActionResult> UpdateFine(int fineId, [FromBody] UpdateFineReqDto fineUpdate)
         {
-            if (fineUpdate == null)
-                return BadRequest(ModelState);
-
-            if (!_fineRepository.Exists(fineId))
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            Fine fine = _mapper.Map<Fine>(fineUpdate);
-            fine.Id = fineId;
-
-            if (!_fineRepository.Update(fine))
+            UpdateFineResDto updatedFIne = await mediator.Send(new UpdateFineCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                FineId = fineId,
+                Request = fineUpdate
+            });
+
+            if (updatedFIne == null) return NotFound();
+
             return NoContent();
         }
 
@@ -173,18 +127,14 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeleteFine(int fineId) 
+        public async Task<IActionResult> DeleteFine(int fineId) 
         {
-            if (!_fineRepository.Exists(fineId))
-                return NotFound();
-
-            Fine fine = _fineRepository.GetFine(fineId);
-
-            if (!_fineRepository.Delete(fine))
+            bool deletedFine = await mediator.Send(new DeleteFineCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                Id = fineId 
+            });
+
+            if (!deletedFine) return NotFound();
 
             return NoContent();
         }

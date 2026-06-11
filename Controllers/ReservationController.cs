@@ -1,18 +1,19 @@
-﻿using LibraryApp.Application.Cqrs.Commands.Reservation.CreateReservation;
-using LibraryApp.Application.Cqrs.Commands.Reservation.CreateReservation.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Reservation.DeleteReservation;
-using LibraryApp.Application.Cqrs.Commands.Reservation.UpdateReservation;
-using LibraryApp.Application.Cqrs.Commands.Reservation.UpdateReservation.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservationById;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservationById.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservations;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservations.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservationsByBookId;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservationsByBookId.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservationsByUserId;
-using LibraryApp.Application.Cqrs.Queries.Reservation.GetReservationsByUserId.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.Reservations.CreateReservation;
+using LibraryApp.Application.Cqrs.Commands.Reservations.CreateReservation.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Reservations.DeleteReservation;
+using LibraryApp.Application.Cqrs.Commands.Reservations.UpdateReservation;
+using LibraryApp.Application.Cqrs.Commands.Reservations.UpdateReservation.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservationById;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservationById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservations;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservations.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservationsByBookId;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservationsByBookId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservationsByUserId;
+using LibraryApp.Application.Cqrs.Queries.Reservations.GetReservationsByUserId.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -27,13 +28,6 @@ namespace LibraryApp.Controllers
         {
             List<GetReservationsResDto> reservations = await mediator.Send(new GetReservationsQuery());
             return Ok(reservations);
-
-            //ICollection<ReservationDto> reservations = _mapper.Map<ICollection<ReservationDto>>(_reservationRepository.GetReservations());
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(reservations);
         }
 
         [HttpGet("{reservationId}")]
@@ -49,15 +43,6 @@ namespace LibraryApp.Controllers
             if (reservation == null) return NotFound();
 
             return Ok(reservation); 
-            //if (!_reservationRepository.Exists(reservationId))
-            //    return NotFound();
-
-            //ReservationDto reservation = _mapper.Map<ReservationDto>(_reservationRepository.GetReservation(reservationId));
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(reservation);
         }
 
 
@@ -74,16 +59,6 @@ namespace LibraryApp.Controllers
             if (reservationsByUserId == null) return NotFound();
 
             return Ok(reservationsByUserId);
-
-            //    ICollection<ReservationDto> reservations = _mapper.Map<ICollection<ReservationDto>>(_reservationRepository.GetReservationsByUserId(userId));
-
-            //    if ( reservations == null || !reservations.Any()) 
-            //        return NotFound();
-
-            //    if(!ModelState.IsValid)
-            //        return BadRequest(ModelState); 
-
-            //    return Ok(reservations); 
         }
 
 
@@ -100,16 +75,6 @@ namespace LibraryApp.Controllers
             if (reservationsByBookId == null) return NotFound();
 
             return Ok(reservationsByBookId);
-
-            //ICollection<ReservationDto> reservations = _mapper.Map<ICollection<ReservationDto>>(_reservationRepository.GetReservationsByBookId(bookId));
-
-            //if (reservations == null || !reservations.Any())
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(reservations);
         }
 
 
@@ -127,22 +92,8 @@ namespace LibraryApp.Controllers
             if (createdReservation == null) return BadRequest();
 
             return StatusCode(201, createdReservation);
-            //if (reservationCreate == null)
-            //    return BadRequest(ModelState); 
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Reservation reservation = _mapper.Map<Reservation>(reservationCreate);
-
-            //if (!_reservationRepository.Create(reservation))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return StatusCode(201, _mapper.Map<ReservationDto>(reservation));
         }
+
 
         [HttpPut("{reservationId}")]
         [ProducesResponseType(204)]
@@ -160,24 +111,6 @@ namespace LibraryApp.Controllers
             if (updatedReservation == null) return NotFound();
 
             return NoContent();
-            //if (reservationUpdate == null)
-            //    return BadRequest(ModelState);
-
-            //if (!_reservationRepository.Exists(reservationId))
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Reservation reservation = _mapper.Map<Reservation>(reservationUpdate);
-            //reservation.Id = reservationId;
-
-            //if (!_reservationRepository.Update(reservation))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-            //return NoContent();
         }
 
 
@@ -196,18 +129,6 @@ namespace LibraryApp.Controllers
             if (!deleteReservation) return NotFound();
 
             return NoContent();
-            //if (!_reservationRepository.Exists(reservationId))
-            //    return NotFound();
-
-            //Reservation reservation = _reservationRepository.GetReservation(reservationId);
-
-            //if (!_reservationRepository.Delete(reservation))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
     }
 }

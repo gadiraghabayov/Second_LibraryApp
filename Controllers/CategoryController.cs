@@ -1,14 +1,15 @@
-﻿using LibraryApp.Application.Cqrs.Commands.Category.CreateCategory;
-using LibraryApp.Application.Cqrs.Commands.Category.CreateCategory.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Category.DeleteCategory;
-using LibraryApp.Application.Cqrs.Commands.Category.UpdateCategory;
-using LibraryApp.Application.Cqrs.Commands.Category.UpdateCategory.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Category.GetCategories;
-using LibraryApp.Application.Cqrs.Queries.Category.GetCategories.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Category.GetCategoryById;
-using LibraryApp.Application.Cqrs.Queries.Category.GetCategoryById.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.Categories.CreateCategory;
+using LibraryApp.Application.Cqrs.Commands.Categories.CreateCategory.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Categories.DeleteCategory;
+using LibraryApp.Application.Cqrs.Commands.Categories.UpdateCategory;
+using LibraryApp.Application.Cqrs.Commands.Categories.UpdateCategory.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Categories.GetCategories;
+using LibraryApp.Application.Cqrs.Queries.Categories.GetCategories.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Categories.GetCategoryById;
+using LibraryApp.Application.Cqrs.Queries.Categories.GetCategoryById.Dtos;
 using MediatR;
-using Microsoft.AspNetCore.Authorization;       
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -25,13 +26,6 @@ namespace LibraryApp.Controllers
         {
             List<GetCategoriesResDto> categories = await mediator.Send(new GetCategoriesQuery());
             return Ok(categories);
-            //ICollection<CategoryDto> categories = _mapper.Map<ICollection<CategoryDto>>(_categoriesRepository.GetCategories());
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-
-            //return Ok(categories);
         }
           
         [HttpGet("{categoryId}")]
@@ -49,17 +43,6 @@ namespace LibraryApp.Controllers
                 return NotFound();  
 
             return Ok(category);
-            //if (!_categoriesRepository.Exists(categoryId))   
-            //    return NotFound();
-
-            //CategoryDto category = _mapper.Map<CategoryDto>(_categoriesRepository.GetCategory(categoryId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(category);
-
-
         }
 
 
@@ -78,21 +61,6 @@ namespace LibraryApp.Controllers
             if (createCategory == null) return BadRequest();
 
             return StatusCode(201, createCategory);
-            //if (categoryCreate == null)
-            //    return BadRequest(ModelState);
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Category category = _mapper.Map<Category>(categoryCreate);
-
-            //if (!_categoriesRepository.Create(category))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return StatusCode(201, _mapper.Map<CategoryDto>(category));
         }
 
 
@@ -112,26 +80,6 @@ namespace LibraryApp.Controllers
             if (updateCategory == null) return NotFound();
 
             return NoContent(); 
-
-            //if (categoryUpdate == null) 
-            //    return BadRequest(ModelState);
-
-            //if (!_categoriesRepository.Exists(categoryId))
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState); 
-
-            //Category category = _mapper.Map<Category>(categoryUpdate);
-            //category.Id = categoryId;
-
-            //if (!_categoriesRepository.Update(category))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
 
 
@@ -150,19 +98,6 @@ namespace LibraryApp.Controllers
             if (!deleteCategory) return NotFound();
 
             return NoContent();
-            //if (!_categoriesRepository.Exists(categoryId))
-            //    return NotFound();
-
-            //Category category = _categoriesRepository.GetCategory(categoryId);
-
-            //if (!_categoriesRepository.Delete(category))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
-
     }
 }

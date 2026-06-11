@@ -1,220 +1,148 @@
-﻿ using System.Runtime.InteropServices;
-using LibraryApp.Api.Hubs;
-using LibraryApp.Api.Services.Interfaces;
-using LibraryApp.Application.Common.Builders;
-using LibraryApp.Application.Common.Handlers;
-using LibraryApp.Application.Common.Interfaces.IRepository;
-using LibraryApp.Domain.Entities.LoanEntity;
+﻿
+using System.Security.Claims;
+using LibraryApp.Application.Cqrs.Commands.Loans.CreateLoan;
+using LibraryApp.Application.Cqrs.Commands.Loans.CreateLoan.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Loans.DeleteLoan;
+using LibraryApp.Application.Cqrs.Commands.Loans.ReturnLoan;
+using LibraryApp.Application.Cqrs.Commands.Loans.ReturnLoan.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Loans.UpdateLoan;
+using LibraryApp.Application.Cqrs.Commands.Loans.UpdateLoan.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoanById;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoanById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoans;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoans.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoansByBookCopyId;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoansByBookCopyId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoansByUserId;
+using LibraryApp.Application.Cqrs.Queries.Loans.GetLoansByUserId.Dtos;
+using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
-using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.Mvc;
+using sLibraryApp.Application.Cqrs.Commands.Loans.UpdateLoan.Dtos;
 
 namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     [Authorize(Roles = "Admin,Librarian, User")]
-    public class LoanController : ControllerBase 
+    public class LoanController(IMediator mediator) : ControllerBase 
     {
-        private readonly ILoanRepository _loanRepository;
-        private readonly ILoanService _loanService;
-        private readonly IMapper _mapper;
-        private readonly IHubContext<NotificationHub> _hubContext;      
-        private readonly ICacheService _cacheService;
-        private readonly ILogger<LoanController> _logger;
-        private readonly IBookCopyRepository _bookCopyRepository;
-
-
-
-        public LoanController(ILoanRepository loanRepository,ILoanService loanService, IMapper mapper, IHubContext<NotificationHub> hubContext, ICacheService cacheService, ILogger<LoanController> logger, IBookCopyRepository bookCopyRepository)
-        {
-            _loanRepository = loanRepository;
-            _loanService = loanService;
-            _mapper = mapper;
-            _hubContext = hubContext;
-            _cacheService = cacheService;
-            _logger = logger;
-            _bookCopyRepository = bookCopyRepository;
-        }
-
-
+       
         [HttpGet]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(IEnumerable<LoanDto>))]
-        public IActionResult GetLoans()
+        [ProducesResponseType(200, Type = typeof(IEnumerable<GetLoansResDto>))]
+        public async Task<IActionResult> GetLoans()
         {
-            ICollection<LoanDto> loans = _mapper.Map<ICollection<LoanDto>>(_loanRepository.GetLoans());
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            List<GetLoansResDto> loans = await mediator.Send(new GetLoansQuery());
 
             return Ok(loans);
         }
 
         [HttpGet("{loanId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(LoanDto))]
+        [ProducesResponseType(200, Type = typeof(GetLoanByIdResDto))]
         [ProducesResponseType(404)]
-        public IActionResult GetLoan(int loanId)
+        public async Task<IActionResult> GetLoan(int loanId)
         {
-            if (!_loanRepository.Exists(loanId))
-                return NotFound();
+            GetLoanByIdResDto loan = await mediator.Send(new GetLoanByIdQuery
+            {
+                Request = new GetLoanByIdReqDto { LoanId = loanId }
+            });
 
-            LoanDto loan = _mapper.Map<LoanDto>(_loanRepository.GetLoan(loanId));
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (loan == null) { return NotFound(); }
 
             return Ok(loan);
         }
 
         [HttpGet("user/{userId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(IEnumerable<LoanDto>))]
+        [ProducesResponseType(200, Type = typeof(IEnumerable<GetLoansByUserIdResDto>))]
         [ProducesResponseType(404)]
-        public IActionResult GetLoansByUserId(int userId)
+        public async Task<IActionResult> GetLoansByUserId(int userId)
         {
-            ICollection<LoanDto> loans = _mapper.Map<ICollection<LoanDto>>(_loanRepository.GetLoansByUserId(userId));
+            List<GetLoansByUserIdResDto> loans = await mediator.Send(new GetLoansByUserIdQuery
+            {
+                Request = new GetLoansByUserIdReqDto { UserId = userId }
+            });
 
-            if (loans == null || !loans.Any())
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (loans == null) { return NotFound(); }
 
             return Ok(loans);
-
         }
+      
 
         [HttpGet("bookcopy/{bookcopyId}")]
         [AllowAnonymous]
-        [ProducesResponseType(200, Type = typeof(IEnumerable<LoanDto>))]
+        [ProducesResponseType(200, Type = typeof(IEnumerable<GetLoansByBookCopyIdResDto>))]
         [ProducesResponseType(404)]
-        public IActionResult GetLoansByBookCopyId(int bookcopyId)
+        public async Task<IActionResult> GetLoansByBookCopyId(int bookcopyId) 
         {
-            ICollection<LoanDto> loans = _mapper.Map<ICollection<LoanDto>>(_loanRepository.GetLoansByBookCopyId(bookcopyId));
+            List<GetLoansByBookCopyIdResDto> loans = await mediator.Send(new GetLoansByBookCopyIdQuery
+            {
+                Request = new GetLoansByBookCopyIdReqDto { BookCopyId = bookcopyId }
+            });
 
-            if (loans == null || !loans.Any())
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            if (loans == null) { return NotFound(); };
 
             return Ok(loans);
         }
 
 
         [HttpPost]
-        [ProducesResponseType(201, Type = typeof(LoanDto))]
+        [ProducesResponseType(201, Type = typeof(CreateLoanResDto))]
         [ProducesResponseType(400)]
         [ProducesResponseType(500)]
-        public async Task<IActionResult> CreateLoan([FromBody] CreateLoanDto loanCreate)
+        public async Task<IActionResult> CreateLoan([FromBody] CreateLoanReqDto loanCreate)
         {
-            if (loanCreate == null)
-                return BadRequest(ModelState);
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
             string? userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null) return Unauthorized();
 
-            if (userId == null)
-                return Unauthorized();
-
-
-
-            // Chain of Responsibility — валидация перед созданием
             try
             {
-                _loanService.ValidateLoan(int.Parse(userId), loanCreate.BookCopyId);
-              
+                CreateLoanResDto createdLoan = await mediator.Send(new CreateLoanCommand
+                {
+                    UserId = userId,
+                    Request = loanCreate
+                });
+
+                return StatusCode(201, createdLoan);
             }
             catch (InvalidOperationException ex)
             {
-                return BadRequest(ex.Message); // конкретная причина
+                return BadRequest(ex.Message);
             }
-
-            // Если прошли все проверки — создаём займ
-            Loan loan = new LoanBuilder()
-                .WithUser(int.Parse(userId))
-                .WithBookCopy(loanCreate.BookCopyId)
-                .Build();
-          
-
-            if (!_loanService.CreateLoan(loan)) 
-            {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
-
-            try
-            {
-                await _hubContext.Clients.All
-              .SendAsync("ReceiveNotification", $"New loan created for user {loan.UserId} and book copy {loan.BookCopyId}");
-
-
-                string? connectionId = await NotificationHub.GetConnectionId(_cacheService, userId);
-                if (connectionId != null)
-                    await _hubContext.Clients.Client(connectionId)
-                        .SendAsync("ReceiveNotification", $"You have created a new loan for book copy {loan.BookCopyId} with due date {loan.DueDate}");
-            }
-            catch (Exception ex)
-            {
-                // Логируем ошибку но не прерываем запрос
-                _logger.LogError(ex, "Failed to send notification for Loan ID: {LoanId}", loan.Id);
-            }
-
-
-
-
-
-            return StatusCode(201, _mapper.Map<LoanDto>(loan));
         }
+
 
         [HttpPut("{loanId}/return")]
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult ReturnLoan(int loanId)
+        public async Task<IActionResult> ReturnLoan(int loanId)
         {
-            if (!_loanRepository.Exists(loanId))
-                return NotFound();
+            ReturnLoanResDto loan = await mediator.Send(new ReturnLoanCommand { LoanId = loanId });
 
-            Loan loan = _loanRepository.GetLoan(loanId);
-
-            if (!_loanService.ReturnLoan(loan))
-            {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+            if (loan == null) return NotFound();
 
             return NoContent();
         }
+
 
         [HttpPut("{loanId}")]
         [ProducesResponseType(204)]
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult UpdateLoan(int loanId, [FromBody] UpdateLoanDto loanUpdate)
+        public async Task<IActionResult> UpdateLoan(int loanId, [FromBody] UpdateLoanReqDto loanUpdate)
         {
-            if (loanUpdate == null)
-                return BadRequest(ModelState);
-
-            if (!_loanRepository.Exists(loanId))
-                return NotFound();
-
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            Loan loan = _mapper.Map<Loan>(loanUpdate);
-            loan.Id = loanId;
-
-            if (!_loanRepository.Update(loan))
+            UpdateLoanResDto loan = await mediator.Send(new UpdateLoanCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                LoanId = loanId,
+                Request = loanUpdate
+            });
+
+            if (loan == null) return NotFound();
+
             return NoContent();
         }  
 
@@ -223,18 +151,14 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
         [ProducesResponseType(500)]
-        public IActionResult DeleteLoan(int loanId) 
+        public async Task<IActionResult> DeleteLoan(int loanId) 
         {
-            if (!_loanRepository.Exists(loanId))
-                return NotFound();
-
-            Loan loan = _loanRepository.GetLoan(loanId);
-
-            if (!_loanRepository.Delete(loan))
+            bool loan = await mediator.Send(new DeleteLoanCommand
             {
-                ModelState.AddModelError("", "Something went wrong while saving");
-                return StatusCode(500, ModelState);
-            }
+                LoanId = loanId
+            });
+
+            if (!loan) return NotFound();
 
             return NoContent();
         }

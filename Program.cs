@@ -1,111 +1,25 @@
 using LibraryApp.Domain;
 using LibraryApp.Application;
 using LibraryApp.Infrastructure;
-using LibraryApp.Api.Hubs;
-using LibraryApp.Api.Services;
-using LibraryApp.Api.Services.Interfaces;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.Extensions.Primitives;
-    
-var builder = WebApplication.CreateBuilder(args);
+using LibraryApp.Api.Extensions;
 
-// Слои
+var builder = WebApplication.CreateBuilder(args); 
+
 builder.Services.AddDomain(builder.Configuration);
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure();
-
-// Caching (Redis)
-builder.Services.AddStackExchangeRedisCache(options => {
-    options.Configuration = builder.Configuration.GetConnectionString("Redis");
-});
-
+builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddControllers();
-
-builder.Services.AddScoped<ILoanService, LoanService>();
-builder.Services.AddSingleton<ICacheService, CacheService>();
-builder.Services.AddScoped<ITokenService, TokenService>();
-
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
-            ValidAudience = builder.Configuration["JwtSettings:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:SecretKey"]!))
-        };
-
-        options.Events = new JwtBearerEvents
-        {
-            OnMessageReceived = context =>
-            {
-                StringValues accessToken = context.Request.Query["access_token"];
-                PathString path = context.HttpContext.Request.Path;
-
-                if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs"))
-                    context.Token = accessToken;
-
-                return Task.CompletedTask;
-            }
-        };
-    });
-
-builder.Services.AddAutoMapper(cfg => cfg.AddMaps(typeof(MappingProfiles)));
-
-
-builder.Services.AddSignalR();
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("SignalRPolicy", policy =>
-    {
-        policy.WithOrigins("http://localhost:5059")
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
-    });
-});
-
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-    {
-        Name = "Authorization",
-        Description = "Enter 'Bearer' [space] and your token.",
-        In = ParameterLocation.Header,
-        Type = SecuritySchemeType.Http,
-        Scheme = "Bearer",
-        BearerFormat = "JWT"
-    });
-
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
-    });
-});
+builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddSwagger();
+builder.Services.AddCorsPolicy();
+builder.Services.AddRedisCache(builder.Configuration);
+builder.Services.AddSignalR(); 
 
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerConfiguration();
 }
 
 app.UseCors("SignalRPolicy");
@@ -113,16 +27,10 @@ app.UseStaticFiles();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
-app.MapHub<NotificationHub>("/hubs/notifications");
+app.UseSignalR();
 
 app.Run();
-
-
-
-
-
 
 
 

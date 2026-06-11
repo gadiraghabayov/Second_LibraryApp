@@ -1,14 +1,15 @@
-﻿using LibraryApp.Application.Cqrs.Queries.Author.GetAuthors.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Author.GetAuthors;
+﻿using LibraryApp.Application.Cqrs.Queries.Authors.GetAuthors.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Authors.GetAuthors;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using LibraryApp.Application.Cqrs.Queries.Author.GetAuthorById.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Author.GetAuthorById;
-using LibraryApp.Application.Cqrs.Commands.Author.CreateAuthor.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Author.CreateAuthor;
-using LibraryApp.Application.Cqrs.Commands.Author.UpdateAuthor.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Author.UpdateAuthor;
-using LibraryApp.Application.Cqrs.Commands.Author.DeleteAuthor;
+using LibraryApp.Application.Cqrs.Queries.Authors.GetAuthorById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Authors.GetAuthorById;
+using LibraryApp.Application.Cqrs.Commands.Authors.CreateAuthor.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Authors.CreateAuthor;
+using LibraryApp.Application.Cqrs.Commands.Authors.UpdateAuthor.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Authors.UpdateAuthor;
+using LibraryApp.Application.Cqrs.Commands.Authors.DeleteAuthor;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 { 
@@ -25,17 +26,6 @@ namespace LibraryApp.Controllers
             List<GetAuthorsResDto> authors = await mediator.Send(new GetAuthorsQuery());
             return Ok(authors);
         }
-        
-        //public IActionResult GetAuthors()
-        //{
-        //    ICollection<AuthorDto> authors = _mapper.Map<ICollection<AuthorDto>>(_authorRepository.GetAuthors());
-
-        //    if (!ModelState.IsValid)
-        //        return BadRequest(ModelState);
-
-        //    return Ok(authors);
-        //}
-
 
 
         [HttpGet("{authorId}")] 
@@ -53,15 +43,6 @@ namespace LibraryApp.Controllers
 
             return Ok(author);
 
-            //if (!_authorRepository.Exists(authorId))
-            //    return NotFound();
-
-            //AuthorDto author = _mapper.Map<AuthorDto>(_authorRepository.GetAuthor(authorId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(author);
         }
 
 
@@ -79,20 +60,6 @@ namespace LibraryApp.Controllers
             if (createdAuthor == null) return BadRequest();
 
             return StatusCode(201, createdAuthor);
-            //if (authorCreate == null)
-            //    return BadRequest(ModelState);
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Author author = _mapper.Map<Author>(authorCreate);
-
-            //if (!_authorRepository.Create(author))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-            //return StatusCode(201, _mapper.Map<AuthorDto>(author));
         }
 
 
@@ -113,26 +80,6 @@ namespace LibraryApp.Controllers
             if (updateAuthor == null) return NotFound();
 
             return NoContent();
-
-            //if( authorUptade == null)
-            //    return BadRequest(ModelState);
-
-            //if(!_authorRepository.Exists(authorId))
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-              
-            //Author author = _mapper.Map<Author>(authorUptade);
-            //author.Id = authorId;
-
-            //if (!_authorRepository.Update(author))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving ");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
 
 
@@ -150,19 +97,6 @@ namespace LibraryApp.Controllers
             if (!deletedAuthor) return NotFound();
 
             return NoContent();
-
-            //if(!_authorRepository.Exists(authorId))
-            //    return NotFound();
-
-            //Author author = _authorRepository.GetAuthor(authorId);
-
-            //if (!_authorRepository.Delete(author))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
     } 
 }

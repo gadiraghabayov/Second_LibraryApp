@@ -1,5 +1,10 @@
-﻿using LibraryApp.Application.Common.Interfaces.IRepository;
+﻿using AutoMapper;
+using LibraryApp.Api.Dto.Auth;
+using LibraryApp.Application.Common.Interfaces.IRepository;
+using LibraryApp.Application.Common.Interfaces.IService.Internal;
+using LibraryApp.Application.Cqrs.Commands.Users.CreateUser.Dtos;
 using LibraryApp.Domain.Entities.UserEntity;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -24,7 +29,7 @@ namespace LibraryApp.Controllers
         [ProducesResponseType(400)]
         [ProducesResponseType(422)]
         [ProducesResponseType(500)]
-        public IActionResult Register([FromBody] CreateUserDto registerDto)
+        public IActionResult Register([FromBody] CreateUserReqDto registerDto)
         {
             if (registerDto == null)
                 return BadRequest(ModelState);
@@ -143,7 +148,7 @@ namespace LibraryApp.Controllers
             user.RefreshTokenExpiry = DateTime.UtcNow.AddDays(30);
             _userRepository.Update(user);
 
-            return Ok(new AuthResponseDto
+            return Ok(new AuthResponseDto   
             {
                 Token = newToken,
                 RefreshToken = newRefreshToken,

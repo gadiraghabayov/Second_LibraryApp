@@ -1,16 +1,17 @@
-﻿using LibraryApp.Application.Cqrs.Commands.Publisher.CreatePublisher;
-using LibraryApp.Application.Cqrs.Commands.Publisher.CreatePublisher.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Publisher.DeletePublisher;
-using LibraryApp.Application.Cqrs.Commands.Publisher.UpdatePublisher;
-using LibraryApp.Application.Cqrs.Commands.Publisher.UpdatePublisher.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherById;
-using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherById.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherByName;
-using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublisherByName.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublishers;
-using LibraryApp.Application.Cqrs.Queries.Publisher.GetPublishers.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.Publishers.CreatePublisher;
+using LibraryApp.Application.Cqrs.Commands.Publishers.CreatePublisher.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Publishers.DeletePublisher;
+using LibraryApp.Application.Cqrs.Commands.Publishers.UpdatePublisher;
+using LibraryApp.Application.Cqrs.Commands.Publishers.UpdatePublisher.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Publishers.GetPublisherById;
+using LibraryApp.Application.Cqrs.Queries.Publishers.GetPublisherById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Publishers.GetPublisherByName;
+using LibraryApp.Application.Cqrs.Queries.Publishers.GetPublisherByName.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Publishers.GetPublishers;
+using LibraryApp.Application.Cqrs.Queries.Publishers.GetPublishers.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -27,13 +28,6 @@ namespace LibraryApp.Controllers
         {
             List<GetPublishersResDto> publishers = await mediator.Send(new GetPublishersQuery());
             return Ok(publishers);
-            //ICollection<PublisherDto> publishers = _mapper.Map<ICollection<PublisherDto>>(_publisherRepository.GetPublishers());
-
-            //if (!ModelState.IsValid)    
-            //{
-            //    return BadRequest(ModelState);
-            //}
-            //return Ok(publishers);
         }
 
           
@@ -48,18 +42,9 @@ namespace LibraryApp.Controllers
                 Request = new GetPublisherByIdReqDto { Id = publisherId }
             });   
 
-            if (publisher == null) return NotFound(); 
+            if (publisher == null) return NotFound();
 
             return Ok(publisher);
-            //if(!_publisherRepository.Exists(publisherId))
-            //    return NotFound();
-
-            //PublisherDto publisher = _mapper.Map<PublisherDto>(_publisherRepository.GetPublisher(publisherId));
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-           
-            //return Ok(publisher);
         }
 
 
@@ -73,20 +58,10 @@ namespace LibraryApp.Controllers
             {
                 Request = new GetPublisherByNameReqDto { Name = name }
             });
-              
+
             if (publisher == null) return NotFound();
 
             return Ok(publisher);
-
-            //PublisherDto publisher = _mapper.Map<PublisherDto>(_publisherRepository.GetPublisherByName(name));
-
-            //if (publisher == null)
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(publisher);
         }
 
 
@@ -105,21 +80,6 @@ namespace LibraryApp.Controllers
             if (createdPublisher == null) return NotFound();
 
             return StatusCode(201, createdPublisher);
-            //if (publisherCreate == null)
-            //    return BadRequest(ModelState);   
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Publisher publisher = _mapper.Map<Publisher>(publisherCreate);
-
-            //if (!_publisherRepository.Create(publisher))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return StatusCode(201, _mapper.Map<PublisherDto>(publisher));
         }
 
 
@@ -139,26 +99,6 @@ namespace LibraryApp.Controllers
             if (updatedPublisher == null) return NotFound();
 
             return NoContent();
-            //if ( publisherUpdate == null)
-            //    return BadRequest(ModelState);
-
-            //if(!_publisherRepository.Exists(publisherId))
-            //    return NotFound();
-
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Publisher publisher = _mapper.Map<Publisher>(publisherUpdate);
-            //publisher.Id = publisherId;
-
-            //if (!_publisherRepository.Update(publisher))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
 
 
@@ -176,18 +116,6 @@ namespace LibraryApp.Controllers
             if (!deletePublisher) return NotFound();
 
             return NoContent();  
-            //if (!_publisherRepository.Exists(publisherId))
-            //    return NotFound();
-
-            //Publisher publisher = _publisherRepository.GetPublisher(publisherId);
-
-            //if (!_publisherRepository.Delete(publisher))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
     }
 }

@@ -1,18 +1,19 @@
-﻿using LibraryApp.Application.Cqrs.Commands.Book.CreateBook;
-using LibraryApp.Application.Cqrs.Commands.Book.CreateBook.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Book.DeleteBook;
-using LibraryApp.Application.Cqrs.Commands.Book.UpdateBook;
-using LibraryApp.Application.Cqrs.Commands.Book.UpdateBook.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Book.GetAuthorsByBookId;
-using LibraryApp.Application.Cqrs.Queries.Book.GetAuthorsByBookId.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Book.GetBookById;
-using LibraryApp.Application.Cqrs.Queries.Book.GetBookById.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Book.GetBooks;
-using LibraryApp.Application.Cqrs.Queries.Book.GetBooks.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Book.GetCategoriesByBookId;
-using LibraryApp.Application.Cqrs.Queries.Book.GetCategoriesByBookId.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.Books.CreateBook;
+using LibraryApp.Application.Cqrs.Commands.Books.CreateBook.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Books.DeleteBook;
+using LibraryApp.Application.Cqrs.Commands.Books.UpdateBook;
+using LibraryApp.Application.Cqrs.Commands.Books.UpdateBook.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Books.GetAuthorsByBookId;
+using LibraryApp.Application.Cqrs.Queries.Books.GetAuthorsByBookId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Books.GetBookById;
+using LibraryApp.Application.Cqrs.Queries.Books.GetBookById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Books.GetBooks;
+using LibraryApp.Application.Cqrs.Queries.Books.GetBooks.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Books.GetCategoriesByBookId;
+using LibraryApp.Application.Cqrs.Queries.Books.GetCategoriesByBookId.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers 
 {
@@ -30,20 +31,6 @@ namespace LibraryApp.Controllers
             List<GetBooksResDto> books = await mediator.Send(new GetBooksQuery());
 
             return Ok(books);
-            //ICollection<BookDto>? cached = await _cacheService.GetAsync<ICollection<BookDto>>("books_all");
-
-            //if(cached != null)
-            //    return Ok(cached);  
-
-
-            //ICollection<BookDto> books = _mapper.Map<ICollection<BookDto>>(_bookRepository.GetBooks());
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //await _cacheService.SetAsync("books_all", books,TimeSpan.FromMinutes(5));
-
-            //return Ok(books);
         }
 
 
@@ -61,23 +48,6 @@ namespace LibraryApp.Controllers
             if (book == null) return NotFound();
 
             return Ok(book);
-               
-            //if (!_bookRepository.Exists(bookId))
-            //    return NotFound();
-
-            //var cached = await _cacheService.GetAsync<BookDto>($"book_{bookId}");
-            
-            //if (cached != null) 
-            //    return Ok(cached);
-
-            //BookDto? book = _mapper.Map<BookDto>(_bookRepository.GetBook(bookId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //await _cacheService.SetAsync($"book_{bookId}", book, TimeSpan.FromMinutes(5));
-
-            //return Ok(book);
         }
 
 
@@ -112,15 +82,6 @@ namespace LibraryApp.Controllers
             if (authors == null) return NotFound();
 
             return Ok(authors);
-            //if (!_bookRepository.Exists(bookId))
-            //    return NotFound();
-
-            //ICollection<AuthorDto> authors = _mapper.Map<ICollection<AuthorDto>>(_bookRepository.GetAuthorsByBookId(bookId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(authors);
         }
 
         [HttpGet("{bookId}/categories")]
@@ -137,16 +98,6 @@ namespace LibraryApp.Controllers
             if (categories == null) return NotFound();
 
             return Ok(categories);
-            //if (!_bookRepository.Exists(bookId))
-            //    return NotFound();
-
-            //ICollection<CategoryDto> categories = _mapper.Map<ICollection<CategoryDto>>(_bookRepository.GetCategoriesByBookId(bookId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(categories);
-
         }
 
 
@@ -164,42 +115,6 @@ namespace LibraryApp.Controllers
             if (createdBook == null) return BadRequest();  
 
             return StatusCode(201, createdBook);
-
-
-            //if( bookCreate == null)
-            //    return BadRequest(ModelState);
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Book book = _mapper.Map<Book>(bookCreate);
-
-
-            //foreach ( int authorId in bookCreate.AuthorIds)
-            //{
-            //    book.BookAuthors.Add(new BookAuthor
-            //    {
-            //        AuthorId = authorId
-            //    });
-            //}
-
-
-            //foreach (int categoryId in bookCreate.CategoryIds)
-            //{
-            //    book.BookCategories.Add(new BookCategory
-            //    {
-            //        CategoryId = categoryId
-            //    });
-            //}
-
-            //if (!_bookRepository.Create(book))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //await _cacheService.RemoveAsync("books_all"); 
-            //return StatusCode(201, _mapper.Map<BookDto>(book));
         }
 
         [HttpPut("{bookId}")]
@@ -218,52 +133,6 @@ namespace LibraryApp.Controllers
             if (updatedBook == null) return NotFound();
 
             return NoContent();
-            //if (bookUpdate == null)
-            //    return BadRequest(ModelState);
-
-            //if (!_bookRepository.Exists(bookId))
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Book book = _mapper.Map<Book>(bookUpdate);
-            //book.Id = bookId;
-
-            
-            //book.BookAuthors.Clear();
-            //book.BookCategories.Clear();
-
-            
-            //foreach (int authorId in bookUpdate.AuthorIds)
-            //{
-            //    book.BookAuthors.Add(new BookAuthor
-            //    {
-            //        BookId = bookId,
-            //        AuthorId = authorId
-            //    });
-            //}
-
-            
-            //foreach (int categoryId in bookUpdate.CategoryIds)
-            //{
-            //    book.BookCategories.Add(new BookCategory
-            //    {
-            //        BookId = bookId,
-            //        CategoryId = categoryId
-            //    });
-            //}
-
-            //if (!_bookRepository.Update(book))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //await _cacheService.RemoveAsync($"book_{bookId}");
-            //await _cacheService.RemoveAsync("books_all");
-
-            //return NoContent();
         }
 
         [HttpDelete("{bookId}")]
@@ -280,21 +149,6 @@ namespace LibraryApp.Controllers
             if (!deletedBook) return NotFound();
 
             return NoContent();
-            //if (!_bookRepository.Exists(bookId))
-            //    return NotFound();
-
-            //Book book = _bookRepository.GetBook(bookId);
-
-            //if (!_bookRepository.Delete(book))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //await _cacheService.RemoveAsync($"book_{bookId}");
-            //await _cacheService.RemoveAsync("books_all");
-
-            //return NoContent();
         }
 
     }

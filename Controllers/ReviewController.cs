@@ -1,18 +1,19 @@
-﻿using LibraryApp.Application.Cqrs.Commands.Review.CreateReview;
-using LibraryApp.Application.Cqrs.Commands.Review.CreateReview.Dtos;
-using LibraryApp.Application.Cqrs.Commands.Review.DeleteReview;
-using LibraryApp.Application.Cqrs.Commands.Review.UpdateReview;
-using LibraryApp.Application.Cqrs.Commands.Review.UpdateReview.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviewById;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviewById.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviews;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviews.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByBookId;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByBookId.Dtos;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByUserId;
-using LibraryApp.Application.Cqrs.Queries.Review.GetReviewsByUserId.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.Reviews.CreateReview;
+using LibraryApp.Application.Cqrs.Commands.Reviews.CreateReview.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Reviews.DeleteReview;
+using LibraryApp.Application.Cqrs.Commands.Reviews.UpdateReview;
+using LibraryApp.Application.Cqrs.Commands.Reviews.UpdateReview.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviewById;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviewById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviews;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviews.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviewsByBookId;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviewsByBookId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviewsByUserId;
+using LibraryApp.Application.Cqrs.Queries.Reviews.GetReviewsByUserId.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -29,12 +30,6 @@ namespace LibraryApp.Controllers
         {
             List<GetReviewsResDto> reviews = await mediator.Send(new GetReviewsQuery());
             return Ok(reviews);
-            //ICollection<GetReviewsResDto> reviews = _mapper.Map<ICollection<GetReviewsResDto>>(_reviewRepository.GetReviews());
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(reviews); 
         }
           
         [HttpGet("{reviewId}")]
@@ -51,16 +46,6 @@ namespace LibraryApp.Controllers
             if (review == null) return NotFound();
 
             return Ok(review);
-            //if(!_reviewRepository.Exists(reviewId))
-            //    return NotFound();
-
-            //ReviewDto review = _mapper.Map<ReviewDto>(_reviewRepository.GetReview(reviewId)); 
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(review);
-
         }
 
 
@@ -78,16 +63,6 @@ namespace LibraryApp.Controllers
             if (reviews == null) return NotFound();
 
             return Ok(reviews);
-
-            //ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviewsByUserId(userId));
-
-            //if ( reviews == null || !reviews.Any())
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState); 
-
-            //return Ok(reviews);
         }
 
 
@@ -105,16 +80,6 @@ namespace LibraryApp.Controllers
             if (reviews == null) return NotFound();
 
             return Ok(reviews);
-
-            //ICollection<ReviewDto> reviews = _mapper.Map<ICollection<ReviewDto>>(_reviewRepository.GetReviewsByBookId(bookId));
-
-            //if (reviews == null || !reviews.Any())
-            //    return NotFound();
-
-            //if(!ModelState.IsValid)
-            //    return BadRequest(ModelState); 
-
-            //return Ok(reviews);
         }
 
 
@@ -132,23 +97,6 @@ namespace LibraryApp.Controllers
             if (createdReview == null) return BadRequest();
 
             return StatusCode(201, createdReview);
-
-
-            //if (reviewCreate == null)
-            //    return BadRequest(ModelState);
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Review review = _mapper.Map<Review>(reviewCreate); 
-
-            //if (!_reviewRepository.Create(review))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return StatusCode(201, _mapper.Map<ReviewDto>(review));
         }
 
 
@@ -168,26 +116,6 @@ namespace LibraryApp.Controllers
             if (updatedReview == null) return NotFound();
 
             return NoContent();
-            //if (reviewUpdate == null) 
-            //    return BadRequest(ModelState);
-
-            //if (!_reviewRepository.Exists(reviewId))
-            //    return NotFound();
-
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //Review review = _mapper.Map<Review>(reviewUpdate);
-            //review.Id = reviewId;
-
-            //if (!_reviewRepository.Update(review))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
 
 
@@ -205,19 +133,6 @@ namespace LibraryApp.Controllers
             if (!deletedReview) return NotFound();
 
             return NoContent();
-
-            //if (!_reviewRepository.Exists(reviewId))
-            //    return NotFound();
-
-            //Review review = _reviewRepository.GetReview(reviewId);
-
-            //if (!_reviewRepository.Delete(review))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
     }
 

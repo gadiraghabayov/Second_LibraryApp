@@ -1,16 +1,17 @@
-﻿using LibraryApp.Application.Cqrs.Commands.BookCopy.CreateBookCopy;
-using LibraryApp.Application.Cqrs.Commands.BookCopy.CreateBookCopy.Dtos;
-using LibraryApp.Application.Cqrs.Commands.BookCopy.DeleteBookCopy;
-using LibraryApp.Application.Cqrs.Commands.BookCopy.UpdateBookCopy;
-using LibraryApp.Application.Cqrs.Commands.BookCopy.UpdateBookCopy.Dtos;
-using LibraryApp.Application.Cqrs.Queries.BookCopy.GetBookCopies;
-using LibraryApp.Application.Cqrs.Queries.BookCopy.GetBookCopies.Dtos;
-using LibraryApp.Application.Cqrs.Queries.BookCopy.GetBookCopiesByBookId;
-using LibraryApp.Application.Cqrs.Queries.BookCopy.GetBookCopiesByBookId.Dtos;
-using LibraryApp.Application.Cqrs.Queries.BookCopy.GetBookCopyById;
-using LibraryApp.Application.Cqrs.Queries.BookCopy.GetBookCopyById.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.BookCopies.CreateBookCopy;
+using LibraryApp.Application.Cqrs.Commands.BookCopies.CreateBookCopy.Dtos;
+using LibraryApp.Application.Cqrs.Commands.BookCopies.DeleteBookCopy;
+using LibraryApp.Application.Cqrs.Commands.BookCopies.UpdateBookCopy;
+using LibraryApp.Application.Cqrs.Commands.BookCopies.UpdateBookCopy.Dtos;
+using LibraryApp.Application.Cqrs.Queries.BookCopies.GetBookCopies;
+using LibraryApp.Application.Cqrs.Queries.BookCopies.GetBookCopies.Dtos;
+using LibraryApp.Application.Cqrs.Queries.BookCopies.GetBookCopiesByBookId;
+using LibraryApp.Application.Cqrs.Queries.BookCopies.GetBookCopiesByBookId.Dtos;
+using LibraryApp.Application.Cqrs.Queries.BookCopies.GetBookCopyById;
+using LibraryApp.Application.Cqrs.Queries.BookCopies.GetBookCopyById.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -27,12 +28,6 @@ namespace LibraryApp.Controllers
         {
             List<GetBookCopiesResDto> bookCopies = await mediator.Send(new GetBookCopiesQuery());
             return Ok(bookCopies);
-            //ICollection<BookCopyDto> bookCopies = _mapper.Map<ICollection<BookCopyDto>>(_bookCopyRepository.GetBookCopies());
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(bookCopies);
         }
 
 
@@ -51,15 +46,6 @@ namespace LibraryApp.Controllers
                 return NotFound();
 
             return Ok(bookCopiesByBookId); 
-            //ICollection<BookCopyDto> bookCopies = _mapper.Map<ICollection<BookCopyDto>>(_bookCopyRepository.GetBookCopiesByBookId(bookId));
-
-            //if (bookCopies == null || !bookCopies.Any())
-            //    return NotFound();
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(bookCopies);
         }
 
         [HttpGet("{bookCopyId}")]
@@ -73,18 +59,9 @@ namespace LibraryApp.Controllers
                 Request = new GetBookCopyByIdReqDto { Id = bookCopyId }
             });
 
-            if (bookCopy == null)
-                return NotFound();
+            if (bookCopy == null) return NotFound();
 
             return Ok(bookCopy);
-            //if (!_bookCopyRepository.Exists(bookCopyId))
-            //    return NotFound(); 
-
-            //BookCopyDto bookCopy = _mapper.Map<BookCopyDto>(_bookCopyRepository.GetBookCopy(bookCopyId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-            //return Ok(bookCopy); 
         }
 
 
@@ -102,22 +79,6 @@ namespace LibraryApp.Controllers
             if (createBookCopy == null) return BadRequest();
 
             return StatusCode(201, createBookCopy);
-
-            //if (bookCopyCreate == null)   
-            //    return BadRequest(ModelState);
-             
-            //if (!ModelState.IsValid) 
-            //    return BadRequest(ModelState);
-
-            //BookCopy bookCopy = _mapper.Map<BookCopy>(bookCopyCreate);
-
-            //if (!_bookCopyRepository.Create(bookCopy))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return StatusCode(201, _mapper.Map<BookCopyDto>(bookCopy));
         }
 
 
@@ -137,31 +98,9 @@ namespace LibraryApp.Controllers
             if (updateBookCopy == null) return NotFound();
 
             return NoContent();
-
-
-                //if (bookCopyUpdate == null)
-                //    return BadRequest(ModelState); 
-
-                //if (!_bookCopyRepository.Exists(bookCopyId))
-                //    return NotFound();
-
-
-                //if (!ModelState.IsValid)
-                //    return BadRequest(ModelState);
-
-                //BookCopy bookCopy = _mapper.Map<BookCopy>(bookCopyUpdate);
-                //bookCopy.Id = bookCopyId;
-
-                //if (!_bookCopyRepository.Update(bookCopy))
-                //{
-                //    ModelState.AddModelError("", "Something went wrong while saving");
-                //    return StatusCode(500, ModelState);
-                //}
-
-                //return NoContent();
             }
 
-
+         
         [HttpDelete("{bookCopyId}")]
         [ProducesResponseType(204)]
         [ProducesResponseType(404)]
@@ -176,20 +115,6 @@ namespace LibraryApp.Controllers
             if (!deleteBookCopy) return NotFound();
 
             return NoContent();
-
-
-            //if (!_bookCopyRepository.Exists(bookCopyId))
-            //    return NotFound();
-
-            //BookCopy bookCopy = _bookCopyRepository.GetBookCopy(bookCopyId);
-
-            //if (!_bookCopyRepository.Delete(bookCopy))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
 
     }

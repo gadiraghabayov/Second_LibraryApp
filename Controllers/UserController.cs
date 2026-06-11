@@ -1,16 +1,17 @@
-﻿using LibraryApp.Application.Cqrs.Commands.User.CreateUser;
-using LibraryApp.Application.Cqrs.Commands.User.CreateUser.Dtos;
-using LibraryApp.Application.Cqrs.Commands.User.DeleteUser;
-using LibraryApp.Application.Cqrs.Commands.User.UpdateUser;
-using LibraryApp.Application.Cqrs.Commands.User.UpdateUser.Dtos;
-using LibraryApp.Application.Cqrs.Queries.User.GetUserByEmail;
-using LibraryApp.Application.Cqrs.Queries.User.GetUserByEmail.Dtos;
-using LibraryApp.Application.Cqrs.Queries.User.GetUserById;
-using LibraryApp.Application.Cqrs.Queries.User.GetUserById.Dtos;
-using LibraryApp.Application.Cqrs.Queries.User.GetUsers;
-using LibraryApp.Application.Cqrs.Queries.User.GetUsers.Dtos;
+﻿using LibraryApp.Application.Cqrs.Commands.Users.CreateUser;
+using LibraryApp.Application.Cqrs.Commands.Users.CreateUser.Dtos;
+using LibraryApp.Application.Cqrs.Commands.Users.DeleteUser;
+using LibraryApp.Application.Cqrs.Commands.Users.UpdateUser;
+using LibraryApp.Application.Cqrs.Commands.Users.UpdateUser.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Users.GetUserByEmail;
+using LibraryApp.Application.Cqrs.Queries.Users.GetUserByEmail.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Users.GetUserById;
+using LibraryApp.Application.Cqrs.Queries.Users.GetUserById.Dtos;
+using LibraryApp.Application.Cqrs.Queries.Users.GetUsers;
+using LibraryApp.Application.Cqrs.Queries.Users.GetUsers.Dtos;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryApp.Controllers
 {
@@ -26,12 +27,6 @@ namespace LibraryApp.Controllers
         {
             var users = await mediator.Send(new GetUsersQuery());
             return Ok(users);
-            //ICollection<UserDto> users = _mapper.Map<ICollection<UserDto>>(_userRepository.GetUsers());
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(users);
         }
 
         [HttpGet("{userId}")]
@@ -47,15 +42,6 @@ namespace LibraryApp.Controllers
             if (user == null) return NotFound();
 
             return Ok(user);
-            //if (!_userRepository.Exists(userId))
-            //    return NotFound();
-
-            //UserDto user = _mapper.Map<UserDto>(_userRepository.GetUser(userId));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(user);
         }
 
         [HttpGet("email/{email}")]
@@ -71,15 +57,6 @@ namespace LibraryApp.Controllers
             if (user == null) return NotFound();
 
             return Ok(user); 
-            //if (!_userRepository.UserExistsByEmail(email))
-            //    return NotFound();
-
-            //UserDto user = _mapper.Map<UserDto>(_userRepository.GetUserByEmail(email));
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //return Ok(user);
         }
 
 
@@ -97,22 +74,6 @@ namespace LibraryApp.Controllers
             if (createdUser == null) return BadRequest();
 
             return StatusCode(201, createdUser);
-
-            //if (userCreate == null) 
-            //    return BadRequest(ModelState);
-
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //User user = _mapper.Map<User>(userCreate);
-
-            //if (!_userRepository.Create(user))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return StatusCode(201, _mapper.Map<UserDto>(user));
         }
 
 
@@ -132,24 +93,6 @@ namespace LibraryApp.Controllers
             if (updatedUser == null) return NotFound();
 
             return NoContent();
-            //if ( userUpdate == null)
-            //    return BadRequest(ModelState);
-
-            //if(!_userRepository.Exists(userId))
-            //    return NotFound();
-             
-            //if (!ModelState.IsValid)
-            //    return BadRequest(ModelState);
-
-            //User user = _mapper.Map<User>(userUpdate);
-            //user.Id = userId;
-
-            //if (!_userRepository.Update(user))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-            //return NoContent();
         }
 
 
@@ -168,20 +111,6 @@ namespace LibraryApp.Controllers
             if (!deletedUser) return NotFound();
 
             return NoContent();
-
-
-            //if (!_userRepository.Exists(userId))
-            //    return NotFound();
-
-            //User user = _userRepository.GetUser(userId);
-
-            //if (!_userRepository.Delete(user))
-            //{
-            //    ModelState.AddModelError("", "Something went wrong while saving");
-            //    return StatusCode(500, ModelState);
-            //}
-
-            //return NoContent();
         }
     }
 }
