@@ -19,7 +19,7 @@ namespace LibraryApp.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin, User")]
     public class BookController(IMediator mediator) : ControllerBase
     {
         

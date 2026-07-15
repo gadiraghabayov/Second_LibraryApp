@@ -90,14 +90,15 @@ namespace LibraryApp.Api.Extensions
                           .AllowCredentials();
                 });
             });
-              
+
             return services;
 
         }
 
         public static IServiceCollection AddRedisCache(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddStackExchangeRedisCache(options => {
+            services.AddStackExchangeRedisCache(options =>
+            {
                 options.Configuration = configuration.GetConnectionString("Redis");
             });
             return services;

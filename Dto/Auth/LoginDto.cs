@@ -5,7 +5,7 @@ namespace LibraryApp.Api.Dto.Auth
     public class LoginDto
     {
         [Required]
-        [EmailAddress]
+         [EmailAddress]
         public string Email { get; set; } = string.Empty;
 
         [Required]

@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDomain(builder.Configuration);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddControllers();
+builder.Services.AddControllers(); 
 builder.Services.AddJwtAuthentication(builder.Configuration);
 builder.Services.AddSwagger();
 builder.Services.AddCorsPolicy();
@@ -25,6 +25,9 @@ if (app.Environment.IsDevelopment())
 app.UseCors("SignalRPolicy");
 app.UseStaticFiles();
 app.UseHttpsRedirection();
+
+app.UseCustomExceptionHandler();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
@@ -33,7 +36,7 @@ app.UseSignalR();
 app.Run();
 
 
-
+public partial class Program { }
 
 
 //using LibraryApp.Api.Hubs;

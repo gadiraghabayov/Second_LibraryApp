@@ -1,6 +1,7 @@
 <Solution>
-  <Project Path="../LibraryApp.Application/LibraryApp.Application.csproj" Id="c5ad8c15-8bc3-4f4f-8820-d959ddc23c3d" />
-  <Project Path="../LibraryApp.Domain/LibraryApp.Domain.csproj" Id="af8aa70c-10a4-4544-9109-a282b3c9a58f" />
-  <Project Path="../LibraryApp.Infrastructure/LibraryApp.Infrastructure.csproj" Id="fa55d091-9121-4344-b77f-7fc3ff2063a8" />
-  <Project Path="LibraryApp.Api.csproj" />
+  <Project Path="D:/LibraryApp/LibraryApp.Application/LibraryApp.Application.csproj" Id="c5ad8c15-8bc3-4f4f-8820-d959ddc23c3d" />
+  <Project Path="D:/LibraryApp/LibraryApp.Domain/LibraryApp.Domain.csproj" Id="af8aa70c-10a4-4544-9109-a282b3c9a58f" />
+  <Project Path="D:/LibraryApp/LibraryApp.Infrastructure/LibraryApp.Infrastructure.csproj" Id="fa55d091-9121-4344-b77f-7fc3ff2063a8" />
+  <Project Path="D:/LibraryApp/LibraryApp.Tests/LibraryApp.Tests.csproj" Id="5c44cf35-dc95-4fae-8b7f-09bd41d8bfb7" />
+  <Project Path="D:/LibraryApp/LibraryApp/LibraryApp.Api.csproj" />
 </Solution>
